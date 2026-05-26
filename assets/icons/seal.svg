@@ -1,0 +1,21 @@
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer ring -->
+  <circle cx="80" cy="80" r="76" fill="none" stroke="#C41E3A" stroke-width="4"/>
+  <circle cx="80" cy="80" r="72" fill="none" stroke="#C41E3A" stroke-width="1.2" opacity="0.6"/>
+  <!-- Inner ring -->
+  <circle cx="80" cy="80" r="56" fill="none" stroke="#C41E3A" stroke-width="1" opacity="0.5"/>
+  <!-- Curved top text -->
+  <path id="topArc" d="M28,80 A52,52 0 0,1 132,80" fill="none"/>
+  <text font-size="15" font-weight="700" fill="#C41E3A" letter-spacing="3">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">绿色公益·希望之树</textPath>
+  </text>
+  <!-- Curved bottom text -->
+  <path id="bottomArc" d="M35,80 A45,45 0 0,0 125,80" fill="none"/>
+  <text font-size="10" font-weight="600" fill="#C41E3A" letter-spacing="2">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">GREEN HOPE</textPath>
+  </text>
+  <!-- Center star -->
+  <polygon points="80,38 87,58 108,58 91,70 97,90 80,78 63,90 69,70 52,58 73,58" fill="#C41E3A"/>
+  <!-- Center text -->
+  <text x="80" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#C41E3A" letter-spacing="2">公益证书</text>
+</svg>

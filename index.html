@@ -1,0 +1,3905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>寻找赛考斯 | 跨越27年的绿色友谊</title>
+<meta name="description" content="从5000美元到5万棵树——中国治沙人跨越27年找到美国资助者">
+<style>
+/* ============================================================
+   CSS RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 16px;
+  background: #e8d090;
+}
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+  color: #1a1a1a;
+  background: #e8d090;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   GLOBAL GRADIENT — Desert → Oasis (fixed background layer)
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    #ecd98a 0%,
+    #e8d490 8%,
+    #dcc890 16%,
+    #d0c090 24%,
+    #c0b888 32%,
+    #acb880 40%,
+    #98b478 48%,
+    #80a868 56%,
+    #68a058 64%,
+    #509048 72%,
+    #408840 80%,
+    #3A7D44 88%,
+    #2E7D32 100%
+  );
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  pointer-events: none;
+}
+img, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================================
+   CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --sand: #C4A46C;
+  --sand-light: #D4C5A9;
+  --green: #3A7D44;
+  --green-dark: #2E7D32;
+  --green-light: #7CB342;
+  --red-accent: #C41E3A;
+  --gold: #B8860B;
+  --text: #1a1a1a;
+  --text-secondary: #5a5a5a;
+  --bg: #FAFAF5;
+  --bg-warm: #F5F0E8;
+  --section-padding: 2rem 1.5rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ============================================================
+   SCROLLBAR & SELECTION
+   ============================================================ */
+::-webkit-scrollbar { width: 0; }
+::selection { background: var(--green); color: #fff; }
+
+/* ============================================================
+   PERSISTENT TIMELINE TICKER
+   ============================================================ */
+.timeline-ticker {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 40px;
+  padding-bottom: var(--safe-bottom);
+  background: linear-gradient(to top, rgba(26,26,26,0.85), rgba(26,26,26,0.6));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.7);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  transition: opacity 0.3s;
+}
+.ticker-track {
+  position: relative;
+  width: 180px;
+  height: 2px;
+  background: #ddd;
+  border-radius: 1px;
+}
+.ticker-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--green);
+  border-radius: 1px;
+  transition: width 0.1s linear;
+  width: 0%;
+}
+.ticker-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  transform: translate(-50%, -50%);
+  transition: left 0.1s linear;
+  box-shadow: 0 0 6px rgba(58,125,68,0.5);
+  left: 0%;
+}
+.ticker-year {
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  min-width: 36px;
+  text-align: center;
+}
+
+/* ============================================================
+   SECTION BASE
+   ============================================================ */
+.story-section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  contain: layout style paint;
+}
+.section-inner {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--section-padding);
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   REVEAL ANIMATION
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+
+/* ============================================================
+   SECTION 0: SPLASH / HERO
+   ============================================================ */
+#splash {
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(170,120,20,0.5) 0%, rgba(185,135,30,0.3) 55%, rgba(200,150,40,0.05) 100%);
+}
+/* Sand dune silhouettes for desert chapters */
+.dune-decoration {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.dune-decoration svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#splash .dune-decoration { height: 160px; opacity: 0.7; }
+
+/* Sand gust — wind sweeping sand off dunes */
+.sand-gust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+/* Fast thin sand streaks */
+.gust-streak {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(210,175,110,0.5) 30%, rgba(235,210,160,0.55) 70%, transparent);
+  animation: gust-sweep linear infinite;
+  will-change: transform, opacity;
+}
+/* Slower wider dust puffs */
+.gust-dust {
+  position: absolute;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(200,165,105,0.3) 0%, rgba(220,190,140,0.15) 40%, transparent 70%);
+  animation: gust-dust-drift linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes gust-sweep {
+  0%   { transform: translateX(-40%); opacity: 0; }
+  8%   { opacity: 0.7; }
+  25%  { opacity: 0.5; }
+  75%  { opacity: 0.25; }
+  100% { transform: translateX(140%); opacity: 0; }
+}
+
+@keyframes gust-dust-drift {
+  0%   { transform: translateX(-50%) scaleX(0.6); opacity: 0; }
+  10%  { opacity: 0.5; transform: translateX(-30%) scaleX(1); }
+  30%  { opacity: 0.35; transform: translateX(10%) scaleX(1.3); }
+  70%  { opacity: 0.15; transform: translateX(70%) scaleX(1.6); }
+  100% { transform: translateX(150%) scaleX(2); opacity: 0; }
+}
+#origin .dune-decoration { height: 100px; opacity: 0.4; }
+#meeting .dune-decoration { height: 80px; opacity: 0.25; }
+/* Forest silhouettes for green chapters */
+.forest-decoration {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.forest-decoration svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#impact .forest-decoration { height: 90px; opacity: 0.3; }
+#epilogue .forest-decoration { height: 140px; opacity: 0.4; }
+#splash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1200'%3E%3Cdefs%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='800' height='1200' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+}
+#splash .section-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+/* Splash hero title — larger than other sections, white for dark overlay */
+#splash .section-title {
+  font-size: 2.2rem;
+  letter-spacing: 0.03em;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+}
+#splash .section-desc {
+  font-size: 1rem;
+  max-width: 280px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.85);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+/* WeChat moment card mockup */
+.moment-card {
+  margin-top: 2.5rem;
+  width: 280px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: left;
+}
+.moment-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.moment-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  flex-shrink: 0;
+}
+.moment-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.moment-time {
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+.moment-text {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+.moment-photo {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: rgba(255,255,255,0.15);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.7;
+  animation: bounce-down 2s ease-in-out infinite;
+}
+.scroll-hint span { font-size: 0.7rem; letter-spacing: 0.1em; }
+.scroll-hint-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid rgba(255,255,255,0.7);
+  border-bottom: 2px solid rgba(255,255,255,0.7);
+  transform: rotate(45deg);
+}
+
+/* ============================================================
+   SECTION 1: ORIGIN 1999
+   ============================================================ */
+#origin {
+  min-height: auto;
+  padding: 4rem 0;
+}
+.origin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.origin-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+}
+.origin-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+.origin-card.left::before { background: var(--gold); }
+.origin-card.right::before { background: var(--green); }
+.origin-card .card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+.origin-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+.origin-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* CRT TV frame */
+.crt-frame {
+  margin: 2rem auto 0;
+  max-width: 320px;
+  background: #2a2a2a;
+  border-radius: 16px 16px 8px 8px;
+  padding: 16px 16px 8px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3), inset 0 0 60px rgba(0,0,0,0.5);
+}
+.crt-screen {
+  aspect-ratio: 4/3;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.crt-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+  pointer-events: none;
+  z-index: 2;
+}
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+.crt-screen-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #fff;
+  padding: 1rem;
+}
+.crt-screen-content .crt-text {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  line-height: 1.8;
+}
+.crt-static {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='150' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
+  background-size: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease-out;
+}
+.crt-static.active { opacity: 1; }
+.crt-static.fade-out { opacity: 0; }
+
+/* Donation highlight */
+.donation-highlight {
+  text-align: center;
+  margin-top: 2rem;
+}
+.donation-amount {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--green);
+  font-family: "Georgia", "Noto Serif SC", serif;
+  line-height: 1;
+}
+.donation-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+/* ============================================================
+   SECTION 2: MEETING 2000
+   ============================================================ */
+#meeting {
+  /* body gradient provides sand tones; subtle warm overlay for depth */
+  background: radial-gradient(ellipse at 50% 80%, rgba(245,240,232,0.25) 0%, transparent 70%);
+}
+.meeting-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 0.25rem;
+}
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+  color: #2a1a00;
+  text-shadow: 0 0 8px rgba(255,255,255,0.5), 0 1px 2px rgba(255,255,255,0.5);
+}
+.section-desc {
+  font-size: 0.9rem;
+  color: #3d2b0f;
+  text-shadow: 0 0 6px rgba(255,255,255,0.45);
+}
+
+/* Before/After Slider */
+.before-after-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 1.5rem auto 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+.ba-images {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+}
+.ba-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.ba-before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  clip-path: inset(0 50% 0 0);
+  overflow: hidden;
+}
+.ba-after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: #fff;
+  z-index: 3;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+.ba-handle:active { cursor: grabbing; }
+.ba-handle-arrows {
+  display: flex;
+  gap: 4px;
+  color: #666;
+  font-size: 0.8rem;
+}
+.ba-pusher {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  transform: translateX(6px);
+}
+.ba-pusher-top {
+  top: calc(50% - 52px);
+}
+.ba-pusher-bottom {
+  top: calc(50% + 22px);
+}
+.pusher-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.8);
+  border: 2px dashed #aaa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.45rem;
+  color: #999;
+  text-align: center;
+  line-height: 1.2;
+}
+.ba-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.ba-label-left { color: var(--sand); font-weight: 600; }
+.ba-label-right { color: var(--green); font-weight: 600; }
+
+/* 85% ring chart */
+.ring-chart-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.ring-chart {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  flex-shrink: 0;
+}
+.ring-chart svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ring-chart .ring-bg {
+  fill: none;
+  stroke: #e8e0d5;
+  stroke-width: 8;
+}
+.ring-chart .ring-fill {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 339.292;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ring-chart .ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--green);
+}
+.ring-chart .ring-text small {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   SECTION 3: 27 YEARS TIMELINE
+   ============================================================ */
+#silence {
+  min-height: auto;
+  padding: 4rem 0 6rem;
+  background: linear-gradient(180deg, rgba(30,25,10,0.22) 0%, rgba(0,0,0,0.03) 40%, rgba(0,0,0,0.08) 100%);
+  transition: background 0.3s ease;
+}
+
+/* Vertical timeline */
+.vertical-timeline {
+  position: relative;
+  max-width: 500px;
+  margin: 2rem auto 0;
+  padding-left: 2.5rem;
+}
+.vertical-timeline::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255,255,255,0.3);
+}
+.timeline-milestone {
+  position: relative;
+  margin-bottom: 2.5rem;
+  opacity: 0.4;
+  transition: opacity 0.5s ease;
+}
+.timeline-milestone.active { opacity: 1; }
+.timeline-dot {
+  position: absolute;
+  left: -2.5rem;
+  top: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  transform: translateX(calc(-50% + 1px));
+}
+.timeline-milestone.active .timeline-dot {
+  background: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 16px rgba(255,255,255,0.5);
+}
+.timeline-dot-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transition: all 0.4s ease;
+}
+.timeline-milestone.active .timeline-dot-inner {
+  background: var(--green-dark);
+}
+.timeline-year {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+.timeline-text {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.6;
+}
+.timeline-cards {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+.timeline-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.78rem;
+  color: #fff;
+}
+
+/* Tree counter */
+.tree-counter-wrap {
+  text-align: center;
+  margin: 2rem 0;
+}
+.tree-counter {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  font-family: "Georgia", "Noto Serif SC", serif;
+}
+.tree-counter-label {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85);
+  margin-top: 0.25rem;
+}
+
+/* Tree forest grid */
+.tree-forest {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 400px;
+  margin: 1.5rem auto 0;
+}
+.tree-icon {
+  width: 28px;
+  height: 28px;
+  opacity: 0.15;
+  transform: scale(0.5);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  color: #fff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tree-icon.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================================================
+   SECTION 4: THE SEARCH (26 HOURS)
+   ============================================================ */
+#search {
+  background: linear-gradient(180deg,
+    rgba(30,40,20,0.05) 0%,
+    rgba(30,40,20,0.15) 15%,
+    rgba(30,40,20,0.18) 50%,
+    rgba(30,40,20,0.12) 85%,
+    rgba(30,40,20,0.03) 100%
+  );
+  color: #fff;
+  padding: 4rem 0 6rem;
+}
+#search > .section-inner > .reveal { text-align: center; }
+
+/* Message bubbles */
+.message-cascade {
+  max-width: 400px;
+  margin: 1.5rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.msg-bubble {
+  max-width: 80%;
+  padding: 0.7rem 1rem;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.msg-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.msg-bubble.left {
+  align-self: flex-start;
+  background: rgba(255,255,255,0.12);
+  border-bottom-left-radius: 4px;
+}
+.msg-bubble.right {
+  align-self: flex-end;
+  background: rgba(100,180,246,0.25);
+  border-bottom-right-radius: 4px;
+}
+.msg-bubble .msg-name {
+  font-size: 0.7rem;
+  opacity: 0.6;
+  margin-bottom: 0.2rem;
+}
+
+/* Search progress bar */
+.search-progress {
+  max-width: 400px;
+  margin: 2.5rem auto 0;
+}
+.progress-track {
+  position: relative;
+  height: 4px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #64b5f6, #42a5f5);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+.progress-milestones {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.progress-ms {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0.4;
+  transition: opacity 0.4s ease;
+  flex: 1;
+}
+.progress-ms.reached { opacity: 1; }
+.progress-ms-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transition: all 0.4s ease;
+}
+.progress-ms.reached .progress-ms-dot {
+  background: #64b5f6;
+  box-shadow: 0 0 10px rgba(100,180,246,0.6);
+}
+.progress-ms-time {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.progress-ms-label {
+  font-size: 0.65rem;
+  opacity: 0.7;
+  text-align: center;
+  max-width: 60px;
+}
+
+/* ============================================================
+   SECTION 5: REUNION
+   ============================================================ */
+#reunion {
+  background: linear-gradient(180deg,
+    rgba(30,40,20,0.03) 0%,
+    rgba(30,40,20,0.12) 15%,
+    rgba(30,40,20,0.15) 50%,
+    rgba(30,40,20,0.08) 85%,
+    rgba(30,40,20,0.02) 100%
+  );
+  color: #fff;
+  padding: 4rem 0;
+}
+.reunion-phones {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+.reunion-phone {
+  width: 140px;
+  background: #1a1a1a;
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+.reunion-phone-screen {
+  aspect-ratio: 9/16;
+  background: linear-gradient(180deg, #2a2a3e, #1a1a2e);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.reunion-phone-screen .phone-person {
+  text-align: center;
+}
+.phone-person-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  margin: 0 auto 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.phone-person-name {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Typewriter quote */
+.typewriter-wrap {
+  text-align: center;
+  margin: 2rem 0;
+  min-height: 80px;
+}
+.typewriter-quote {
+  font-family: "Noto Serif SC", "STSong", "SimSun", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffd54f;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  border-right: 3px solid #ffd54f;
+  animation: cursor-blink 0.8s step-end infinite;
+  padding-right: 4px;
+}
+.typewriter-quote.done {
+  border-right-color: transparent;
+  animation: none;
+}
+.typewriter-sub {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 1s ease;
+  color: rgba(255,255,255,0.7);
+}
+.typewriter-sub.visible { opacity: 0.7; }
+
+/* ============================================================
+   SECTION 6: IMPACT
+   ============================================================ */
+#impact {
+  padding: 4rem 0;
+}
+#impact > .section-inner > .reveal { text-align: center; }
+.media-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  max-width: 500px;
+  margin: 1.5rem auto 0;
+}
+.media-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem 0.75rem;
+  text-align: center;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+}
+.media-card .media-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.35rem;
+}
+.media-card .media-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.media-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.media-card:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+}
+.media-card .media-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.35rem;
+  pointer-events: none;
+}
+.media-card .media-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  pointer-events: none;
+}
+.media-card .media-quote {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+/* Media Detail Modal */
+.media-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2500;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.media-modal-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.media-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  max-height: 85vh;
+  max-height: 85dvh;
+  background: #fff;
+  border-radius: 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  transform: translateY(30px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.media-modal-overlay.visible .media-modal-content {
+  transform: translateY(0) scale(1);
+}
+.media-modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 34px;
+  height: 34px;
+  margin: 10px 10px -34px 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.media-modal-close:active { background: rgba(0,0,0,0.75); }
+.media-modal-image {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(135deg, #f0e6c8 0%, #e8d5a3 50%, #d4c094 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  flex-shrink: 0;
+}
+.media-modal-header {
+  padding: 1.2rem 1.5rem 0.5rem;
+  text-align: center;
+}
+.media-modal-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2a1a00;
+  margin: 0 0 0.3rem;
+}
+.media-modal-quote-text {
+  font-size: 0.9rem;
+  color: #C4A46C;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.5;
+}
+.media-modal-body {
+  padding: 0.5rem 1.5rem 1rem;
+  font-size: 0.9rem;
+  color: #3d2b0f;
+  line-height: 1.8;
+  text-align: justify;
+}
+.media-modal-source {
+  padding: 0.75rem 1.5rem 1.2rem;
+  font-size: 0.75rem;
+  color: #999;
+  text-align: center;
+  border-top: 1px solid #eee;
+  margin: 0 1rem;
+}
+
+/* Small screen: modal adjustments */
+@media (max-width: 360px) {
+  .media-modal-content { max-width: 320px; }
+  .media-modal-image { height: 130px; font-size: 2.8rem; }
+  .media-modal-header { padding: 1rem 1.2rem 0.4rem; }
+  .media-modal-body { padding: 0.4rem 1.2rem 0.8rem; font-size: 0.82rem; }
+  .media-modal-title { font-size: 1.05rem; }
+}
+
+/* ============================================================
+   WORLD MAP SVG — Section 6
+   ============================================================ */
+.world-map {
+  max-width: 500px;
+  margin: 2rem auto 0;
+}
+.world-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Continent base */
+.map-continent {
+  fill: #dce8d0;
+  stroke: #bcc9a8;
+  stroke-width: 0.8;
+  transition: fill 1.2s ease, stroke 1.2s ease;
+}
+.map-continent.highlight {
+  fill: #e8f2dc;
+  stroke: #a0b890;
+}
+
+/* China highlighted region */
+.map-china {
+  fill: #b8d9a8;
+  stroke: #81b070;
+  stroke-width: 1.2;
+  transition: fill 1.2s ease;
+}
+.map-china.highlight {
+  fill: #c8e8b8;
+}
+
+/* Continent glow outline — rendered behind shapes via a duplicate <path> group */
+.map-continent-glow {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3.5;
+  opacity: 0;
+  filter: url(#continentGlow);
+  transition: opacity 1.5s ease;
+}
+.map-continent-glow.visible {
+  opacity: 0.45;
+}
+
+/* Ocean grid lines — subtle lat/long */
+.map-grid {
+  stroke: rgba(255,255,255,0.4);
+  stroke-width: 0.3;
+  fill: none;
+  pointer-events: none;
+}
+
+/* Connection lines — dash-flow pulse animation */
+.map-connection {
+  stroke: var(--green);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 8 5;
+  opacity: 0;
+}
+.map-connection.visible {
+  opacity: 0.75;
+  animation: dash-flow 1.6s linear infinite;
+}
+.map-connection:nth-child(2).visible { animation-delay: 0.15s; animation-duration: 1.3s; }
+.map-connection:nth-child(3).visible { animation-delay: 0.3s; animation-duration: 1.8s; }
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -26; }
+}
+
+/* Connection arrow head (small filled circle at line end) */
+.map-arrow {
+  fill: var(--green-dark);
+  opacity: 0;
+  transition: opacity 0.6s ease 1s;
+}
+.map-arrow.visible { opacity: 0.8; }
+
+/* Location dots */
+.map-dot-glow {
+  animation: map-pulse 2.2s ease-in-out infinite;
+}
+.map-dot-glow:nth-of-type(2) { animation-delay: 0.4s; }
+.map-dot-glow:nth-of-type(3) { animation-delay: 0.8s; }
+@keyframes map-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Region highlight halos — fade in on scroll */
+.region-halo {
+  transition: opacity 1s ease;
+}
+.region-halo.visible {
+  opacity: 1;
+}
+/* USA shape highlight pulse */
+#usaShape {
+  transition: fill 1s ease, stroke-width 1s ease;
+}
+#usaShape.highlight {
+  fill: #f5e8b0;
+  stroke-width: 2;
+}
+
+/* Map labels */
+.map-label {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--green-dark);
+  letter-spacing: 0.03em;
+}
+.map-label-sub {
+  font-size: 9px;
+  fill: var(--text-secondary);
+}
+
+/* ============================================================
+   SECTION 7: EPILOGUE
+   ============================================================ */
+#epilogue {
+  background: radial-gradient(ellipse at 50% 60%, rgba(46,125,50,0.25) 0%, transparent 70%);
+  color: #fff;
+  text-align: center;
+  padding: 4rem 0 6rem;
+  min-height: auto;
+}
+.epilogue-quote {
+  font-family: "Noto Serif SC", "STSong", serif;
+  font-size: 1.3rem;
+  line-height: 1.8;
+  max-width: 320px;
+  margin: 1.5rem auto;
+  opacity: 0.9;
+}
+
+/* Virtual tree planting */
+.tree-plant-wrap {
+  margin: 2rem 0;
+}
+.plant-area {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 240px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s ease;
+}
+.plant-area:active { transform: scale(0.95); }
+.plant-area.planted { cursor: default; }
+
+/* SVG tree container */
+.plant-area .tree-svg {
+  width: 200px;
+  height: 240px;
+  display: block;
+}
+
+/* Tap hint text */
+.plant-tap-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  white-space: nowrap;
+  transition: opacity 0.5s ease;
+  background: rgba(0,0,0,0.3);
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+.plant-tap-hint.hidden { opacity: 0; }
+
+/* Background trees fade in */
+.bg-trees {
+  transition: opacity 3s ease 3.5s;
+}
+.plant-area.planted .bg-trees {
+  opacity: 1;
+}
+.plant-area.planted .bg-tree {
+  animation: seedling-pop 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.bg-tree-1 { animation-delay: 3.5s !important; }
+.bg-tree-2 { animation-delay: 3.8s !important; }
+.bg-tree-3 { animation-delay: 3.6s !important; }
+.bg-tree-4 { animation-delay: 4.0s !important; }
+.bg-tree-5 { animation-delay: 4.2s !important; }
+.bg-tree-6 { animation-delay: 4.4s !important; }
+
+@keyframes seedling-pop {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Trunk growth — sapling thickens and grows tall */
+.tree-trunk {
+  transform-origin: 100px 205px;
+  transform: scale(0.25, 0.15);
+}
+.plant-area.planted .tree-trunk {
+  animation: trunk-grow 2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes trunk-grow {
+  0% { transform: scale(0.25, 0.15); }
+  30% { transform: scale(0.5, 0.35); }
+  60% { transform: scale(0.85, 0.75); }
+  85% { transform: scale(1.05, 1.04); }
+  100% { transform: scale(1, 1); }
+}
+
+/* Branches — emerge only after trunk has thickened */
+.tree-branches {
+  opacity: 0;
+}
+.plant-area.planted .tree-branches {
+  animation: branches-spread 1.2s linear 1.0s forwards;
+}
+@keyframes branches-spread {
+  0% { opacity: 0; }
+  20% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Canopy — stays hidden until trunk is mature, then rapidly expands */
+.tree-canopy {
+  opacity: 0;
+}
+.plant-area.planted .tree-canopy {
+  opacity: 1;
+}
+.canopy-layer {
+  transform-origin: 100px 95px;
+  transform: scale(0);
+  opacity: 0;
+}
+.plant-area.planted .canopy-back {
+  animation: canopy-grow 1.2s ease-out 1.1s forwards;
+}
+.plant-area.planted .canopy-mid-dark {
+  animation: canopy-grow 1.1s ease-out 1.2s forwards;
+}
+.plant-area.planted .canopy-mid {
+  animation: canopy-grow 1.0s ease-out 1.3s forwards;
+}
+.plant-area.planted .canopy-mid-light {
+  animation: canopy-grow 0.9s ease-out 1.4s forwards;
+}
+.plant-area.planted .canopy-front {
+  animation: canopy-grow 0.8s ease-out 1.5s forwards;
+}
+@keyframes canopy-grow {
+  0% { transform: scale(0); opacity: 0; }
+  30% { transform: scale(0.08); opacity: 0.4; }
+  55% { transform: scale(0.25); opacity: 0.65; }
+  75% { transform: scale(0.55); opacity: 0.85; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Water drops — CSS fall animation */
+.water-drops {
+  pointer-events: none;
+}
+.plant-area.watering .water-drop {
+  animation: water-fall 1s ease-in forwards;
+}
+.plant-area.watering .wd1 { animation-delay: 0s; }
+.plant-area.watering .wd2 { animation-delay: 0.15s; }
+.plant-area.watering .wd3 { animation-delay: 0.08s; }
+.plant-area.watering .wd4 { animation-delay: 0.22s; }
+.plant-area.watering .wd5 { animation-delay: 0.12s; }
+
+@keyframes water-fall {
+  0% { opacity: 1; transform: translateY(0); }
+  60% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(180px); }
+}
+
+/* Water splash on ground */
+.water-splash {
+  transition: opacity 0.3s ease;
+}
+.plant-area.watering .water-splash {
+  opacity: 1;
+  animation: splash-ripple 0.8s ease-out 1s forwards;
+}
+@keyframes splash-ripple {
+  0% { transform: scale(0.5); opacity: 0; }
+  25% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Roots reveal */
+.tree-roots {
+  opacity: 0;
+}
+.plant-area.planted .tree-roots {
+  animation: roots-reveal 1s ease 2.6s forwards;
+}
+@keyframes roots-reveal {
+  0% { opacity: 0; transform: scaleX(0.3); }
+  100% { opacity: 0.5; transform: scaleX(1); }
+}
+
+/* Sparkles */
+.tree-sparkles {
+  transition: opacity 0.5s ease;
+}
+.plant-area.planted .tree-sparkles {
+  opacity: 1;
+  transition-delay: 3s;
+}
+.sparkle {
+  animation: sparkle-twinkle 2s ease-in-out infinite;
+}
+.sparkle:nth-child(1) { animation-delay: 0s; }
+.sparkle:nth-child(2) { animation-delay: 0.35s; }
+.sparkle:nth-child(3) { animation-delay: 0.7s; }
+.sparkle:nth-child(4) { animation-delay: 0.15s; }
+.sparkle:nth-child(5) { animation-delay: 0.5s; }
+.sparkle:nth-child(6) { animation-delay: 0.85s; }
+.sparkle:nth-child(7) { animation-delay: 0.25s; }
+.sparkle:nth-child(8) { animation-delay: 0.6s; }
+.sparkle:nth-child(9) { animation-delay: 0.95s; }
+.sparkle:nth-child(10) { animation-delay: 0.4s; }
+.sparkle:nth-child(11) { animation-delay: 0.75s; }
+
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0.3); }
+  50% { opacity: 1; transform: translateY(-10px) scale(1.4); }
+}
+
+/* Seed + sapling branches disappear after planting */
+.tree-sapling-branches {
+  transition: opacity 0.5s ease 0.4s;
+}
+.plant-area.planted .tree-sapling-branches {
+  opacity: 0;
+}
+.tree-seed {
+  transition: opacity 0.3s ease 0.5s;
+}
+.plant-area.planted .tree-seed {
+  opacity: 0;
+}
+
+.plant-counter {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  transition: all 0.5s ease;
+}
+.plant-counter.just-planted {
+  color: #FFD54F;
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   CERTIFICATE MODAL
+   ============================================================ */
+.cert-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2000;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.cert-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cert-modal {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(175deg, #f8fdf5 0%, #e8f5e9 20%, #f1f8e9 100%);
+  border-radius: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 85vh;
+  max-height: 85dvh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  transform: translateY(40px);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Gold frame */
+  border: 4px solid #C4A46C;
+  outline: 2px solid #B8860B;
+  outline-offset: -8px;
+}
+.cert-overlay.visible .cert-modal {
+  transform: translateY(0);
+}
+
+.cert-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 36px;
+  height: 36px;
+  margin: 8px 8px -36px 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.cert-close:active { background: rgba(0,0,0,0.75); }
+
+/* Certificate header */
+.cert-header {
+  padding: 0.75rem 1rem 0;
+  text-align: center;
+}
+.cert-ribbon {
+  display: inline-block;
+  background: linear-gradient(135deg, #C4A46C, #B8860B);
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  padding: 4px 20px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+/* Certificate body */
+.cert-body {
+  padding: 1rem 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.cert-tree-icon {
+  margin: 0 auto 0.5rem;
+  width: 80px;
+  height: 90px;
+}
+.cert-tree-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cert-title {
+  font-family: "Noto Serif SC", "STSong", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2E7D32;
+  margin-bottom: 0.15rem;
+  letter-spacing: 0.05em;
+}
+.cert-subtitle {
+  font-size: 0.65rem;
+  color: #8B6914;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Divider */
+.cert-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0.75rem 0;
+}
+.cert-divider-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #C4A46C, transparent);
+}
+.cert-divider-icon {
+  font-size: 0.8rem;
+}
+
+/* Content text */
+.cert-content {
+  font-family: "Noto Serif SC", "STSong", serif;
+  font-size: 0.85rem;
+  color: #3a3a3a;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+/* Serial number */
+.cert-serial {
+  margin: 0.75rem 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+.cert-serial-label {
+  font-size: 0.85rem;
+  color: #5a5a5a;
+}
+.cert-serial-number {
+  font-family: "Georgia", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #C41E3A;
+  line-height: 1;
+}
+
+/* Date stamp */
+.cert-date {
+  font-size: 0.8rem;
+  color: #8B6914;
+  margin-bottom: 0.5rem;
+}
+
+/* Counter info */
+.cert-counter-info {
+  font-size: 0.75rem;
+  color: #5a5a5a;
+  opacity: 0.8;
+}
+
+/* Seal stamp — circular image overlaid on bottom-right text */
+.cert-seal {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.5rem;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: rotate(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+/* Stamp animation — slams down with impact and bounce */
+.cert-seal.stamping {
+  animation: stamp-impact 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+@keyframes stamp-impact {
+  0% { transform: rotate(-18deg) scale(2.5); opacity: 0; }
+  35% { transform: rotate(-18deg) scale(0.85); opacity: 0.9; }
+  50% { transform: rotate(-18deg) scale(1.1); opacity: 0.85; }
+  65% { transform: rotate(-18deg) scale(0.95); opacity: 0.8; }
+  80% { transform: rotate(-18deg) scale(1.03); opacity: 0.75; }
+  100% { transform: rotate(-18deg) scale(1); opacity: 0.7; }
+}
+
+/* Action buttons */
+.cert-actions {
+  display: flex;
+  gap: 12px;
+  padding: 0.5rem 1.5rem 1.5rem;
+}
+.cert-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 0;
+  border-radius: 24px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+.cert-btn:active { transform: scale(0.96); }
+.cert-btn-share {
+  background: linear-gradient(135deg, #3A7D44, #2E7D32);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(46,125,50,0.3);
+}
+.cert-btn-save {
+  background: #fff;
+  color: #3A7D44;
+  border: 1.5px solid #3A7D44;
+}
+
+/* Share button */
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2.5rem;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 50px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: background 0.3s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  border-style: solid;
+}
+.share-btn:active { background: rgba(255,255,255,0.35); }
+
+/* Credits */
+.credits {
+  margin-top: 3rem;
+  font-size: 0.7rem;
+  opacity: 0.5;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   PLACEHOLDER IMAGES
+   ============================================================ */
+.img-placeholder {
+  background: linear-gradient(135deg, #e0d5c5 0%, #d5c8b0 50%, #c8b898 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b0a080;
+  font-size: 0.8rem;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   DECORATIVE ELEMENTS — Grass, flowers, floating particles
+   ============================================================ */
+/* Grass border at bottom of viewport */
+.grass-border {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  width: 100%;
+  height: 50px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.grass-border.visible { opacity: 1; }
+.grass-border svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating pollen/seed particles */
+.floating-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.floating-particles.active {
+  opacity: 1;
+}
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  animation: float-up 8s linear infinite;
+}
+.particle.p1 { left: 10%; animation-delay: 0s; animation-duration: 9s; }
+.particle.p2 { left: 25%; animation-delay: 2s; animation-duration: 7.5s; }
+.particle.p3 { left: 40%; animation-delay: 4s; animation-duration: 8.5s; }
+.particle.p4 { left: 55%; animation-delay: 1s; animation-duration: 7s; }
+.particle.p5 { left: 70%; animation-delay: 3s; animation-duration: 9.5s; }
+.particle.p6 { left: 85%; animation-delay: 5s; animation-duration: 8s; }
+.particle.p7 { left: 15%; animation-delay: 6s; animation-duration: 7.8s; }
+.particle.p8 { left: 60%; animation-delay: 2.5s; animation-duration: 8.8s; }
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) translateX(0) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+    transform: translateY(-10vh) translateX(5px) scale(1);
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(-10px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* Leaf accent on section edge */
+.section-inner::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  bottom: 20%;
+  width: 30px;
+  height: 40px;
+  background: radial-gradient(ellipse at 60% 40%, rgba(90,154,63,0.12) 0%, transparent 70%);
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+/* ============================================================
+   ANIMATION KEYFRAMES
+   ============================================================ */
+@keyframes bounce-down {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+@keyframes cursor-blink {
+  0%, 100% { border-right-color: #ffd54f; }
+  50% { border-right-color: transparent; }
+}
+@keyframes tree-grow {
+  0% { transform: scale(0.5); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================
+   RESPONSIVE: Small screens (≤360px)
+   ============================================================ */
+@media (max-width: 360px) {
+  html { font-size: 14px; }
+  :root { --section-padding: 1.5rem 1rem; }
+  #splash .section-title { font-size: 1.8rem; }
+  .section-title { font-size: 1.4rem; }
+  .moment-card { width: 100%; max-width: 260px; }
+  .origin-grid { gap: 1rem; }
+  .ticker-track { width: 130px; }
+  .timeline-ticker { font-size: 0.65rem; gap: 8px; }
+  .map-label { font-size: 10px; }
+  .map-label-sub { font-size: 8px; }
+  .ba-pusher { width: 24px; height: 24px; }
+  .ba-pusher-top { top: calc(50% - 44px); }
+  .ba-pusher-bottom { top: calc(50% + 20px); }
+  .plant-area { width: 160px; height: 200px; }
+  .plant-area .tree-svg { width: 160px; height: 200px; }
+  .plant-tap-hint { font-size: 0.7rem; padding: 3px 10px; }
+}
+
+/* ============================================================
+   RESPONSIVE: Larger screens
+   ============================================================ */
+@media (min-width: 768px) {
+  html { font-size: 18px; }
+  .section-inner { max-width: 680px; }
+  #splash .section-title { font-size: 2.8rem; }
+  .origin-grid { gap: 2rem; }
+  .reunion-phone { width: 180px; }
+  .moment-card { width: 340px; }
+  .vertical-timeline { max-width: 560px; }
+  .media-mosaic { max-width: 560px; }
+}
+
+@media (min-width: 1024px) {
+  .section-inner { max-width: 720px; }
+  #splash .section-title { font-size: 3.2rem; }
+  .origin-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PERSISTENT TIMELINE TICKER
+     ============================================================ -->
+<div class="timeline-ticker" id="ticker" aria-hidden="true">
+  <span>荒漠</span>
+  <div class="ticker-track">
+    <div class="ticker-progress" id="tickerProgress"></div>
+    <div class="ticker-dot" id="tickerDot"></div>
+  </div>
+  <span>绿洲</span>
+</div>
+
+<!-- ============================================================
+     SECTION 0: SPLASH
+     ============================================================ -->
+<section class="story-section" id="splash" data-section="splash" data-year="2026">
+  <!-- Desert dune silhouettes -->
+  <div class="dune-decoration" aria-hidden="true">
+    <svg viewBox="0 0 375 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,160 L0,65 Q50,30 100,55 Q150,20 200,50 Q270,15 340,52 Q360,38 375,48 L375,160 Z" fill="rgba(196,164,108,0.35)"/>
+      <path d="M0,160 L0,80 Q60,48 120,66 Q190,35 260,58 Q310,42 375,56 L375,160 Z" fill="rgba(196,164,108,0.25)"/>
+      <path d="M0,160 L0,95 Q65,62 125,78 Q195,55 265,72 Q320,60 375,68 L375,160 Z" fill="rgba(196,164,108,0.18)"/>
+      <path d="M0,160 L0,110 Q55,82 115,92 Q185,72 250,88 Q310,78 375,85 L375,160 Z" fill="rgba(196,164,108,0.10)"/>
+    </svg>
+  </div>
+  <!-- Wind gust lines -->
+  <div class="sand-gust" id="sandGust" aria-hidden="true"></div>
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">开篇</span>
+      <h1 class="section-title">一则寻人视频<br>引爆全网</h1>
+      <p class="section-desc">
+        "你好，赛考斯先生，我想邀请你回到中国，<br>看看你捐赠的5000美元种下的这片绿色森林。"
+      </p>
+    </div>
+    <div class="moment-card reveal reveal-delay-3">
+      <div class="moment-header">
+        <div class="moment-avatar"></div>
+        <div>
+          <div class="moment-name">殷玉珍</div>
+          <div class="moment-time">5月16日 10:32 · 内蒙古</div>
+        </div>
+      </div>
+      <div class="moment-text">
+        寻找一位美国朋友——赛考斯先生。<br>
+        27年前您帮助我在沙漠里种下了第一批树苗。现在，这片沙漠已经变成了森林。我想邀请您回来看看。
+      </div>
+      <div class="moment-photo">[寻人视频截图]</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>滚动探索</span>
+    <div class="scroll-hint-arrow"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 1: ORIGIN 1999
+     ============================================================ -->
+<section class="story-section" id="origin" data-section="origin" data-year="1999">
+  <div class="dune-decoration" aria-hidden="true">
+    <svg viewBox="0 0 375 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,100 L0,55 Q60,30 120,48 Q200,20 280,45 Q340,30 375,40 L375,100 Z" fill="rgba(180,150,110,0.25)"/>
+      <path d="M0,100 L0,68 Q70,45 140,60 Q220,42 300,58 Q350,48 375,52 L375,100 Z" fill="rgba(180,150,110,0.15)"/>
+    </svg>
+  </div>
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">第一章 · 缘起</span>
+      <h2 class="section-title">1999年，一次遥远的注视</h2>
+      <p class="section-desc">在洛阳任教的美国教育工作者赛考斯，通过央视英语新闻看到了一个中国女人在毛乌素沙地种树的身影。</p>
+    </div>
+    <div class="origin-grid">
+      <div class="origin-card left reveal reveal-delay-1">
+        <div class="card-icon">👨‍🏫</div>
+        <h3>赛考斯 · 洛阳</h3>
+        <p>美国教育工作者罗纳德·萨科尔斯基，在洛阳第二外国语学校任教。他被电视画面中那个在风沙中坚持种树的女人深深打动了。</p>
+      </div>
+      <div class="origin-card right reveal reveal-delay-2">
+        <div class="card-icon">👩‍🌾</div>
+        <h3>殷玉珍 · 毛乌素</h3>
+        <p>全国劳动模范，坚守毛乌素沙地数十年。她不知道，远在千里之外，一个素未谋面的美国人正为她筹集一笔改变命运的捐款。</p>
+      </div>
+    </div>
+    <div class="crt-frame reveal reveal-delay-3">
+      <div class="crt-screen">
+        <div class="crt-screen-content">
+          <p class="crt-text">📺 央视英语新闻<br><br>一位中国女性<br>在沙漠中...<br><br><small>— 1999年冬</small></p>
+        </div>
+        <div class="crt-static active" id="crtStatic"></div>
+      </div>
+    </div>
+    <div class="donation-highlight reveal reveal-delay-3">
+      <div class="donation-amount" id="donationCount">$5,000</div>
+      <div class="donation-label">赛考斯通过波士顿一家基金会筹集的捐款<br>这是他一整个月的工资</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 2: MEETING 2000
+     ============================================================ -->
+<section class="story-section" id="meeting" data-section="meeting" data-year="2000">
+  <div class="dune-decoration" aria-hidden="true">
+    <svg viewBox="0 0 375 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,48 Q80,30 150,44 Q230,28 310,42 Q350,35 375,38 L375,80 Z" fill="rgba(170,140,100,0.2)"/>
+      <path d="M0,80 L0,60 Q70,45 140,55 Q220,42 300,52 Q345,46 375,50 L375,80 Z" fill="rgba(170,140,100,0.12)"/>
+    </svg>
+  </div>
+  <div class="section-inner">
+    <div class="meeting-header reveal">
+      <span class="section-label">第二章 · 相遇</span>
+      <h2 class="section-title">2000年，沙漠里的握手</h2>
+      <p class="section-desc">赛考斯亲自来到毛乌素沙地，见到了殷玉珍。两位来自不同世界的人，因为一棵棵树而连接在了一起。</p>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <div class="before-after-container" id="beforeAfter">
+        <div class="ba-images">
+          <div class="ba-before" id="baBefore">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#d4c5a9,#c4a46c)">2000年 · 毛乌素沙地</div>
+          </div>
+          <div class="ba-after" id="baAfter">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#7da856,#3A7D44)">2026年 · 同一片土地</div>
+          </div>
+          <div class="ba-divider" id="baDivider"></div>
+          <div class="ba-pusher ba-pusher-top" id="baPusherTop" aria-hidden="true">
+            <div class="pusher-placeholder">殷玉珍</div>
+          </div>
+          <div class="ba-pusher ba-pusher-bottom" id="baPusherBottom" aria-hidden="true">
+            <div class="pusher-placeholder">塞拉斯</div>
+          </div>
+          <div class="ba-handle" id="baHandle">
+            <div class="ba-handle-arrows">◀ ▶</div>
+          </div>
+        </div>
+        <div class="ba-labels">
+          <span class="ba-label-left">← 2000年 沙漠</span>
+          <span class="ba-label-right">2026年 绿洲 →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ring-chart-container reveal reveal-delay-2">
+      <div class="ring-chart">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="54"/>
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="54"
+                  stroke-dashoffset="339.292"/>
+        </svg>
+        <div class="ring-text">
+          <span id="ringPercent">0%</span>
+          <small>治沙率</small>
+        </div>
+      </div>
+      <div style="max-width:200px">
+        <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6">
+          毛乌素沙地治理率已达<strong style="color:var(--green)">85%</strong>，森林覆盖率升至32.92%。昔日的"生命禁区"，如今绿意盎然。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3: 27 YEARS TIMELINE (THE SILENCE)
+     ============================================================ -->
+<section class="story-section" id="silence" data-section="silence" data-year="2000-2026">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">第三章 · 沉默</span>
+      <h2 class="section-title">27年，沙漠不语，树木生长</h2>
+      <p class="section-desc">赛考斯回国后，两人失去了联系。但在大洋彼岸的中国，那些树，一直在生长。</p>
+    </div>
+
+    <div class="tree-counter-wrap reveal reveal-delay-1">
+      <div class="tree-counter" id="treeCounter">0</div>
+      <div class="tree-counter-label">棵树，从5000美元的善意中生长出来</div>
+    </div>
+
+    <div class="tree-forest" id="treeForest">
+    </div>
+
+    <div class="vertical-timeline" id="verticalTimeline">
+      <div class="timeline-milestone" data-year="2001">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-year">2001</div>
+        <div class="timeline-text">殷玉珍用赛考斯的捐款购买了第一批耐旱树苗。春天的毛乌素，沙尘暴中多了几点绿色。</div>
+      </div>
+      <div class="timeline-milestone" data-year="2005">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-year">2005</div>
+        <div class="timeline-text">经过四年艰苦种植，树木成活率逐步提升。殷玉珍摸索出一套适合沙地种植的方法。</div>
+        <div class="timeline-cards">
+          <div class="timeline-card">🌳 累计种植超5,000棵</div>
+          <div class="timeline-card">🏆 获评全国劳动模范</div>
+        </div>
+      </div>
+      <div class="timeline-milestone" data-year="2010">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-year">2010</div>
+        <div class="timeline-text">治理面积持续扩大。曾经的流动沙丘开始固定，灌木和草类自然恢复。鸟类的叫声重新出现在这片土地上。</div>
+      </div>
+      <div class="timeline-milestone" data-year="2015">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-year">2015</div>
+        <div class="timeline-text">毛乌素沙地治理成效引起国际关注。联合国防治荒漠化公约秘书处将殷玉珍的事迹列为典型案例。</div>
+        <div class="timeline-cards">
+          <div class="timeline-card">🌍 国际关注</div>
+          <div class="timeline-card">📊 治理率超60%</div>
+        </div>
+      </div>
+      <div class="timeline-milestone" data-year="2020">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-year">2020</div>
+        <div class="timeline-text">25年过去，殷玉珍已年近花甲。但她从未忘记那位美国朋友。5000美元种下的树苗，如今蔓延成数万亩林海。</div>
+        <div class="timeline-cards">
+          <div class="timeline-card">🌲 超过40,000棵树</div>
+          <div class="timeline-card">💚 治理率达80%</div>
+        </div>
+      </div>
+      <div class="timeline-milestone" data-year="2026">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-year">2026</div>
+        <div class="timeline-text">27年后，殷玉珍决定:她要找到赛考斯。她录制了一段视频，发到了网上。这条视频，即将改变一切。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4: THE SEARCH (26 HOURS)
+     ============================================================ -->
+<section class="story-section" id="search" data-section="search" data-year="2026">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">第四章 · 寻找</span>
+      <h2 class="section-title">26小时，全网接力</h2>
+      <p class="section-desc">一段寻人视频，在短短26小时内穿越人海，连接起跨越太平洋的两端。</p>
+    </div>
+
+    <div class="message-cascade" id="messageCascade">
+      <div class="msg-bubble left" data-delay="0">
+        <div class="msg-name">网友 @绿色守望者</div>
+        有人认识"赛考斯"吗？一位美国老师，90年代末在洛阳教过书！
+      </div>
+      <div class="msg-bubble right" data-delay="200">
+        <div class="msg-name">网友 @古都记忆</div>
+        洛阳二外！我好像有印象，转发！
+      </div>
+      <div class="msg-bubble left" data-delay="400">
+        <div class="msg-name">网友 @小白</div>
+        我妈妈是洛阳二外的老师，她说认识！
+      </div>
+      <div class="msg-bubble right" data-delay="600">
+        <div class="msg-name">白帆 · 洛阳二外原同事</div>
+        赛考斯老师！我记得他，我有他的联系方式！
+      </div>
+      <div class="msg-bubble left" data-delay="800">
+        <div class="msg-name">殷玉珍</div>
+        他真的找到了吗？我要跟他视频通话！😭
+      </div>
+    </div>
+
+    <div class="search-progress reveal reveal-delay-2">
+      <div class="progress-track">
+        <div class="progress-fill" id="searchProgressFill"></div>
+      </div>
+      <div class="progress-milestones">
+        <div class="progress-ms" data-hour="0">
+          <div class="progress-ms-dot"></div>
+          <div class="progress-ms-time">0h</div>
+          <div class="progress-ms-label">视频发布</div>
+        </div>
+        <div class="progress-ms" data-hour="2">
+          <div class="progress-ms-dot"></div>
+          <div class="progress-ms-time">2h</div>
+          <div class="progress-ms-label">首次转发</div>
+        </div>
+        <div class="progress-ms" data-hour="8">
+          <div class="progress-ms-dot"></div>
+          <div class="progress-ms-time">8h</div>
+          <div class="progress-ms-label">全网热搜</div>
+        </div>
+        <div class="progress-ms" data-hour="20">
+          <div class="progress-ms-dot"></div>
+          <div class="progress-ms-time">20h</div>
+          <div class="progress-ms-label">白帆认出</div>
+        </div>
+        <div class="progress-ms" data-hour="26">
+          <div class="progress-ms-dot"></div>
+          <div class="progress-ms-time">26h</div>
+          <div class="progress-ms-label">找到赛考斯!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5: REUNION
+     ============================================================ -->
+<section class="story-section" id="reunion" data-section="reunion" data-year="2026">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">第五章 · 重逢</span>
+      <h2 class="section-title">2026年5月18日，越洋连线</h2>
+      <p class="section-desc">27年的思念与感激，化作了屏幕两端的热泪与欢笑。</p>
+    </div>
+
+    <div class="reunion-phones reveal reveal-delay-1">
+      <div class="reunion-phone">
+        <div class="reunion-phone-screen">
+          <div class="phone-person">
+            <div class="phone-person-avatar">👩‍🌾</div>
+            <div class="phone-person-name">殷玉珍</div>
+          </div>
+        </div>
+      </div>
+      <div class="reunion-phone">
+        <div class="reunion-phone-screen">
+          <div class="phone-person">
+            <div class="phone-person-avatar">👨‍🏫</div>
+            <div class="phone-person-name">赛考斯</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="typewriter-wrap reveal reveal-delay-2">
+      <div class="typewriter-quote" id="typewriterQuote"></div>
+      <div class="typewriter-sub" id="typewriterSub">—— 殷玉珍在视频通话中对赛考斯说</div>
+    </div>
+
+    <p class="reveal reveal-delay-3" style="text-align:center;color:rgba(255,255,255,0.7);max-width:320px;margin:1rem auto;font-size:0.9rem;line-height:1.8;">
+      中国驻美大使谢锋在社交平台转发了这段视频，称其为"中美民间友好最鲜活的见证"。
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6: IMPACT
+     ============================================================ -->
+<section class="story-section" id="impact" data-section="impact" data-year="2026">
+  <div class="forest-decoration" aria-hidden="true">
+    <svg viewBox="0 0 375 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="rgba(46,125,50,0.28)">
+        <path d="M25,90 L30,50 L35,90 Z"/><path d="M55,90 L58,45 L61,90 Z"/>
+        <path d="M85,90 L90,40 L95,90 Z"/><path d="M120,90 L124,48 L128,90 Z"/>
+        <path d="M155,90 L160,38 L165,90 Z"/><path d="M190,90 L194,52 L198,90 Z"/>
+        <path d="M220,90 L225,35 L230,90 Z"/><path d="M255,90 L260,44 L265,90 Z"/>
+        <path d="M290,90 L294,50 L298,90 Z"/><path d="M320,90 L326,40 L332,90 Z"/>
+        <path d="M355,90 L360,46 L365,90 Z"/>
+      </g>
+      <g fill="rgba(46,125,50,0.15)">
+        <path d="M40,90 L44,58 L48,90 Z"/><path d="M70,90 L73,55 L76,90 Z"/>
+        <path d="M105,90 L109,52 L113,90 Z"/><path d="M140,90 L143,56 L146,90 Z"/>
+        <path d="M175,90 L179,50 L183,90 Z"/><path d="M205,90 L210,58 L215,90 Z"/>
+        <path d="M240,90 L244,48 L248,90 Z"/><path d="M275,90 L278,55 L281,90 Z"/>
+        <path d="M305,90 L310,52 L315,90 Z"/><path d="M340,90 L344,57 L348,90 Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">第六章 · 回响</span>
+      <h2 class="section-title">一个人的寻找，亿万人的感动</h2>
+      <p class="section-desc">这段跨越27年的中美民间友谊故事，迅速传遍全网，引发海内外广泛关注。</p>
+    </div>
+
+    <div class="media-mosaic" id="mediaMosaic">
+      <div class="media-card reveal" data-title="新华社" data-quote="善良、坚韧、感恩、守信——跨越国界的人性光辉" data-image="📰" data-source="新华社客户端" data-detail="5月17日，新华社率先发布深度报道《跨越27年的寻找》，讲述殷玉珍坚持27年寻找美国资助者赛考斯的感人故事。报道在24小时内获得超过800万次阅读，成为全网热搜话题。新华社评论称，这段故事"是中美民间友谊最真挚的见证，也是人类命运共同体理念的生动实践"。">
+        <div class="media-icon">📰</div>
+        <div class="media-name">新华社</div>
+        <div class="media-quote">"善良、坚韧、感恩、守信——跨越国界的人性光辉"</div>
+      </div>
+      <div class="media-card reveal reveal-delay-1" data-title="人民日报" data-quote="讲述中美人民友谊的生动故事" data-image="📰" data-source="人民日报客户端" data-detail="人民日报在5月18日头版刊发评论员文章《友谊的种子长成森林》，高度评价这段跨越太平洋的民间友谊。文章指出，赛考斯的5000美元捐赠和殷玉珍27年的坚守，共同书写了一个关于信任与感恩的中国故事，向世界展示了中国人民的精神品格。">
+        <div class="media-icon">📰</div>
+        <div class="media-name">人民日报</div>
+        <div class="media-quote">"讲述中美人民友谊的生动故事"</div>
+      </div>
+      <div class="media-card reveal reveal-delay-1" data-title="半月谈" data-quote="27年，沙漠变绿洲，友谊成佳话" data-image="📰" data-source="半月谈杂志" data-detail="半月谈杂志以《从5000美元到5万棵树》为题，用数据和影像记录了毛乌素沙地27年的生态巨变。报道通过卫星对比图展示：2000年时几乎寸草不生的沙地，如今已被5万多棵树木覆盖，绿化率达到85%以上。">
+        <div class="media-icon">📰</div>
+        <div class="media-name">半月谈</div>
+        <div class="media-quote">"27年，沙漠变绿洲，友谊成佳话"</div>
+      </div>
+      <div class="media-card reveal reveal-delay-2" data-title="中国驻美大使" data-quote="中美民间友好最鲜活的见证" data-image="🌐" data-source="中国驻美国大使馆" data-detail="中国驻美国大使在个人社交账号上转发了这则寻人故事，并评论道："这是中美民间友好最鲜活的见证。殷玉珍女士用27年的坚持诠释了什么是真正的感恩。我们欢迎赛考斯先生回到中国，看看那片由善意浇灌而成的森林。"该帖文获得超过50万次互动。">
+        <div class="media-icon">🌐</div>
+        <div class="media-name">中国驻美大使</div>
+        <div class="media-quote">"中美民间友好最鲜活的见证"</div>
+      </div>
+      <div class="media-card reveal reveal-delay-2" data-title="央视新闻" data-quote="从5000美元到5万棵树" data-image="📺" data-source="央视新闻频道" data-detail="央视新闻频道《东方时空》栏目播出专题片《寻找赛考斯》，全程记录殷玉珍26小时的寻人过程。从发布视频到网友接力转发，从白帆提供线索到越洋视频通话，每一个关键节点都被镜头捕捉。节目播出后引发强烈反响，话题#寻找赛考斯#登上微博热搜榜首。">
+        <div class="media-icon">📺</div>
+        <div class="media-name">央视新闻</div>
+        <div class="media-quote">"从5000美元到5万棵树"</div>
+      </div>
+      <div class="media-card reveal reveal-delay-3" data-title="网友热议" data-quote="看哭了，这就是善良的力量" data-image="💬" data-source="微博 / 抖音 / 微信" data-detail="视频发布后，话题#寻找赛考斯#迅速登上微博热搜，累计阅读量突破3亿。网友们纷纷留言：'看哭了，这就是善良的力量''27年的坚持，太让人感动了''跨越太平洋的友谊，比沙漠更广阔'。许多网友主动转发寻人信息，成为这场跨国寻找的关键力量。">
+        <div class="media-icon">💬</div>
+        <div class="media-name">网友热议</div>
+        <div class="media-quote">"看哭了，这就是善良的力量"</div>
+      </div>
+    </div>
+
+    <div class="world-map reveal reveal-delay-3" id="worldMap">
+      <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Ocean gradient -->
+          <linearGradient id="oceanGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eaf2e2"/>
+            <stop offset="50%" stop-color="#e2ecda"/>
+            <stop offset="100%" stop-color="#dce6d4"/>
+          </linearGradient>
+          <!-- Continent glow filter -->
+          <filter id="continentGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="blur"/>
+            </feMerge>
+          </filter>
+          <!-- Location dot gradient -->
+          <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3A7D44" stop-opacity="1"/>
+            <stop offset="40%" stop-color="#3A7D44" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#3A7D44" stop-opacity="0"/>
+          </radialGradient>
+          <!-- Pulse ring gradient -->
+          <radialGradient id="pulseRing" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3A7D44" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#3A7D44" stop-opacity="0"/>
+          </radialGradient>
+          <!-- USA region gold glow -->
+          <radialGradient id="usaGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#C4A46C" stop-opacity="0.6"/>
+            <stop offset="50%" stop-color="#C4A46C" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#C4A46C" stop-opacity="0"/>
+          </radialGradient>
+          <!-- China region green glow -->
+          <radialGradient id="chinaGlowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3A7D44" stop-opacity="0.5"/>
+            <stop offset="60%" stop-color="#5A9A3F" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#3A7D44" stop-opacity="0"/>
+          </radialGradient>
+          <!-- Gold dot gradient for USA marker -->
+          <radialGradient id="dotGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#C4A46C" stop-opacity="1"/>
+            <stop offset="40%" stop-color="#B8860B" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#C4A46C" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Ocean background -->
+        <rect width="800" height="420" rx="12" fill="url(#oceanGrad)"/>
+
+        <!-- Subtle lat/long grid -->
+        <g class="map-grid">
+          <line x1="0" y1="70" x2="800" y2="70"/>
+          <line x1="0" y1="140" x2="800" y2="140"/>
+          <line x1="0" y1="210" x2="800" y2="210"/>
+          <line x1="0" y1="280" x2="800" y2="280"/>
+          <line x1="0" y1="350" x2="800" y2="350"/>
+          <line x1="100" y1="0" x2="100" y2="420"/>
+          <line x1="200" y1="0" x2="200" y2="420"/>
+          <line x1="300" y1="0" x2="300" y2="420"/>
+          <line x1="400" y1="0" x2="400" y2="420"/>
+          <line x1="500" y1="0" x2="500" y2="420"/>
+          <line x1="600" y1="0" x2="600" y2="420"/>
+          <line x1="700" y1="0" x2="700" y2="420"/>
+        </g>
+
+        <!-- Continent glow outlines (renders behind continent shapes) -->
+        <g class="continent-glows" id="continentGlows">
+          <path class="map-continent-glow" id="glowNA" d="M32,78 L50,58 L76,42 L110,32 L148,30 L188,38 L212,48 L222,62 L228,82 L220,102 L210,118 L198,132 L190,148 L182,164 L172,172 L162,168 L152,158 L140,146 L126,152 L112,156 L96,148 L72,148 L56,138 L40,120 Z"/>
+          <path class="map-continent-glow" id="glowSA" d="M116,182 L136,194 L156,200 L173,210 L186,228 L194,252 L188,280 L178,306 L162,330 L148,338 L134,328 L120,308 L106,278 L100,250 L98,222 L102,196 Z"/>
+          <path class="map-continent-glow" id="glowEU" d="M358,62 L378,54 L400,50 L420,56 L442,68 L455,84 L450,102 L438,118 L422,128 L406,130 L390,126 L370,120 L354,108 L348,90 Z"/>
+          <path class="map-continent-glow" id="glowAF" d="M360,140 L390,134 L426,138 L458,146 L478,160 L488,180 L482,210 L468,240 L450,262 L430,274 L410,268 L394,250 L376,230 L364,206 L356,178 Z"/>
+          <path class="map-continent-glow" id="glowAS" d="M438,70 L470,42 L510,28 L560,22 L610,24 L668,32 L718,44 L748,60 L760,80 L766,106 L758,134 L740,158 L718,174 L692,182 L664,180 L630,170 L596,164 L560,166 L528,174 L498,170 L472,156 Z"/>
+        </g>
+
+        <!-- Continent shapes -->
+        <g class="continent-shapes">
+          <!-- North America -->
+          <path class="map-continent" d="M32,78 L50,58 L76,42 L110,32 L148,30 L188,38 L212,48 L222,62 L228,82 L220,102 L210,118 L198,132 L190,148 L182,164 L172,172 L162,168 L152,158 L140,146 L126,152 L112,156 L96,148 L72,148 L56,138 L40,120 Z"/>
+          <!-- Greenland hint -->
+          <path class="map-continent" d="M215,30 L235,28 L242,40 L230,48 L216,44 Z"/>
+          <!-- South America -->
+          <path class="map-continent" d="M116,182 L136,194 L156,200 L173,210 L186,228 L194,252 L188,280 L178,306 L162,330 L148,338 L134,328 L120,308 L106,278 L100,250 L98,222 L102,196 Z"/>
+          <!-- British Isles hint -->
+          <path class="map-continent" d="M352,56 L362,52 L366,60 L358,66 L350,62 Z"/>
+          <!-- Europe -->
+          <path class="map-continent" d="M358,62 L378,54 L400,50 L420,56 L442,68 L455,84 L450,102 L438,118 L422,128 L406,130 L390,126 L370,120 L354,108 L348,90 Z"/>
+          <!-- Africa -->
+          <path class="map-continent" d="M360,140 L390,134 L426,138 L458,146 L478,160 L488,180 L482,210 L468,240 L450,262 L430,274 L410,268 L394,250 L376,230 L364,206 L356,178 Z"/>
+          <!-- Madagascar hint -->
+          <path class="map-continent" d="M492,242 L498,238 L500,250 L494,256 Z"/>
+          <!-- Asia (large mass) -->
+          <path class="map-continent" d="M438,70 L470,42 L510,28 L560,22 L610,24 L668,32 L718,44 L748,60 L760,80 L766,106 L758,134 L740,158 L718,174 L692,182 L664,180 L630,170 L596,164 L560,166 L528,174 L498,170 L472,156 Z"/>
+          <!-- Japan hint -->
+          <path class="map-continent" d="M745,78 L754,74 L758,92 L752,108 L746,100 Z"/>
+          <!-- Southeast Asia / Indonesia hints -->
+          <path class="map-continent" d="M680,182 L696,190 L708,198 L700,208 L684,204 L672,196 Z"/>
+          <!-- India subcontinent (more defined) -->
+          <path class="map-continent" d="M542,156 L556,146 L568,148 L574,162 L568,180 L554,190 L540,182 L534,168 Z"/>
+        </g>
+
+        <!-- China highlighted region (over Asia) -->
+        <path class="map-china" id="chinaHighlight" d="M578,38 L598,28 L632,24 L668,30 L692,42 L712,52 L718,72 L714,90 L704,104 L686,112 L662,116 L636,112 L614,110 L594,114 L576,124 L558,128 L544,118 L534,102 L530,80 L538,58 L556,44 Z"/>
+
+        <!-- USA sub-region highlight (continental US, gold tint) -->
+        <g id="usaRegion">
+          <!-- Gold glow halo behind USA -->
+          <ellipse cx="155" cy="130" rx="50" ry="42" fill="url(#usaGlow)" opacity="0" class="region-halo" id="usaHalo"/>
+          <!-- USA outline shape -->
+          <path id="usaShape" d="M190,86 L202,92 L208,106 L198,118 L192,132 L186,144 L178,148 L170,144 L162,138 L152,134 L142,130 L132,120 L126,108 L132,96 L148,86 L168,82 Z"
+                fill="#f0e6c8" stroke="#C4A46C" stroke-width="1.5" opacity="0.85"/>
+          <!-- USA label pill -->
+          <rect x="125" y="68" width="60" height="18" rx="9" fill="#C4A46C" opacity="0.9"/>
+          <text x="155" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">美国</text>
+        </g>
+
+        <!-- Inner Mongolia sub-region (毛乌素沙地) -->
+        <g id="innerMongoliaRegion">
+          <ellipse cx="548" cy="92" rx="28" ry="20" fill="url(#chinaGlowGrad)" opacity="0" class="region-halo" id="mongoliaHalo"/>
+          <path d="M532,82 L556,78 L568,86 L564,100 L548,108 L528,100 Z"
+                fill="#a8d8a0" stroke="#5A9A3F" stroke-width="1.2" opacity="0.8"/>
+        </g>
+
+        <!-- Henan sub-region (洛阳) -->
+        <g id="henanRegion">
+          <ellipse cx="640" cy="134" rx="24" ry="18" fill="url(#chinaGlowGrad)" opacity="0" class="region-halo" id="henanHalo"/>
+          <path d="M626,126 L654,124 L662,134 L656,146 L638,148 L622,140 Z"
+                fill="#a8d8a0" stroke="#5A9A3F" stroke-width="1.2" opacity="0.8"/>
+        </g>
+
+        <!-- Connection lines with flowing dash animation -->
+        <g class="map-connections">
+          <!-- USA → Mu Us: donation across the Pacific -->
+          <path class="map-connection" id="connPacific"
+                d="M180,150 C280,70 380,30 550,90"/>
+          <!-- Luoyang → Mu Us: investigation/search path -->
+          <path class="map-connection" id="connChina"
+                d="M640,134 C610,116 580,100 550,92"/>
+          <!-- Mu Us → broader impact (return signal) -->
+          <path class="map-connection" id="connReturn"
+                d="M548,96 C530,114 520,140 534,160"/>
+        </g>
+
+        <!-- Small arrow dots at line ends -->
+        <g class="map-arrows" id="mapArrows">
+          <circle class="map-arrow" cx="548" cy="92" r="3.5"/>
+          <circle class="map-arrow" cx="548" cy="92" r="3.5"/>
+          <circle class="map-arrow" cx="534" cy="158" r="3.5"/>
+        </g>
+
+        <!-- Location dot: USA (Ronald Sakolsky origin) — gold accent -->
+        <g>
+          <circle cx="178" cy="152" r="22" fill="url(#usaGlow)" class="map-dot-glow"/>
+          <circle cx="178" cy="152" r="13" fill="url(#dotGold)" class="map-dot-glow"/>
+          <circle cx="178" cy="152" r="5" fill="#B8860B"/>
+          <!-- Animated ripple ring -->
+          <circle cx="178" cy="152" r="8" fill="none" stroke="#C4A46C" stroke-width="1.5" opacity="0.6" class="map-dot-glow"/>
+        </g>
+
+        <!-- Location dot: Mu Us Desert (毛乌素沙地) — strong green -->
+        <g>
+          <circle cx="548" cy="92" r="26" fill="url(#chinaGlowGrad)" class="map-dot-glow"/>
+          <circle cx="548" cy="92" r="14" fill="url(#dotGlow)" class="map-dot-glow"/>
+          <circle cx="548" cy="92" r="6" fill="#2E7D32"/>
+          <circle cx="548" cy="92" r="9" fill="none" stroke="#3A7D44" stroke-width="2" opacity="0.5" class="map-dot-glow"/>
+        </g>
+
+        <!-- Location dot: Luoyang (洛阳) — strong green -->
+        <g>
+          <circle cx="640" cy="134" r="22" fill="url(#chinaGlowGrad)" class="map-dot-glow"/>
+          <circle cx="640" cy="134" r="12" fill="url(#dotGlow)" class="map-dot-glow"/>
+          <circle cx="640" cy="134" r="5" fill="#2E7D32"/>
+          <circle cx="640" cy="134" r="8" fill="none" stroke="#3A7D44" stroke-width="1.5" opacity="0.5" class="map-dot-glow"/>
+        </g>
+
+        <!-- Labels with pill backgrounds for key locations -->
+        <!-- USA label -->
+        <g>
+          <rect x="94" y="176" width="56" height="32" rx="6" fill="rgba(255,255,255,0.85)" stroke="#C4A46C" stroke-width="1"/>
+          <text x="122" y="191" text-anchor="middle" class="map-label" fill="#B8860B">美国</text>
+          <text x="122" y="204" text-anchor="middle" class="map-label-sub">赛考斯故乡</text>
+        </g>
+
+        <!-- Mu Us label -->
+        <g>
+          <rect x="486" y="56" width="124" height="32" rx="6" fill="rgba(255,255,255,0.9)" stroke="#3A7D44" stroke-width="1.5"/>
+          <text x="548" y="71" text-anchor="middle" class="map-label" fill="#2E7D32">毛乌素沙地</text>
+          <text x="548" y="84" text-anchor="middle" class="map-label-sub">内蒙古 · 殷玉珍治沙地</text>
+        </g>
+
+        <!-- Luoyang label -->
+        <g>
+          <rect x="582" y="152" width="116" height="32" rx="6" fill="rgba(255,255,255,0.9)" stroke="#3A7D44" stroke-width="1.5"/>
+          <text x="640" y="167" text-anchor="middle" class="map-label" fill="#2E7D32">洛阳</text>
+          <text x="640" y="180" text-anchor="middle" class="map-label-sub">河南 · 赛考斯任教地</text>
+        </g>
+
+        <!-- Legend -->
+        <g transform="translate(20, 370)">
+          <rect x="0" y="-2" width="200" height="46" rx="6" fill="rgba(255,255,255,0.7)" stroke="rgba(0,0,0,0.08)" stroke-width="0.5"/>
+          <line x1="6" y1="10" x2="36" y2="10" stroke="#3A7D44" stroke-width="1.8" stroke-dasharray="8 5" opacity="0.7"/>
+          <circle cx="10" cy="26" r="4" fill="#3A7D44"/>
+          <circle cx="22" cy="26" r="3.5" fill="none" stroke="#3A7D44" stroke-width="1.5"/>
+          <text x="50" y="14" font-size="10" fill="#5a5a5a">$5,000 捐款跨越太平洋</text>
+          <text x="50" y="30" font-size="10" fill="#5a5a5a">27年后网络寻访路线</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7: EPILOGUE
+     ============================================================ -->
+<section class="story-section" id="epilogue" data-section="epilogue" data-year="2026">
+  <div class="forest-decoration" aria-hidden="true">
+    <svg viewBox="0 0 375 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Far trees -->
+      <g fill="rgba(30,100,40,0.3)">
+        <path d="M15,140 L20,55 L25,140 Z"/><path d="M45,140 L50,42 L55,140 Z"/>
+        <path d="M78,140 L82,48 L86,140 Z"/><path d="M108,140 L113,35 L118,140 Z"/>
+        <path d="M145,140 L150,45 L155,140 Z"/><path d="M178,140 L182,38 L186,140 Z"/>
+        <path d="M210,140 L216,42 L222,140 Z"/><path d="M245,140 L250,30 L255,140 Z"/>
+        <path d="M278,140 L283,44 L288,140 Z"/><path d="M310,140 L315,36 L320,140 Z"/>
+        <path d="M345,140 L350,48 L355,140 Z"/>
+      </g>
+      <!-- Near trees -->
+      <g fill="rgba(30,100,40,0.2)">
+        <path d="M30,140 L33,65 L36,140 Z"/><path d="M62,140 L66,60 L70,140 Z"/>
+        <path d="M95,140 L98,55 L101,140 Z"/><path d="M128,140 L132,58 L136,140 Z"/>
+        <path d="M162,140 L166,62 L170,140 Z"/><path d="M195,140 L198,54 L201,140 Z"/>
+        <path d="M228,140 L233,60 L238,140 Z"/><path d="M262,140 L265,52 L268,140 Z"/>
+        <path d="M295,140 L300,58 L305,140 Z"/><path d="M328,140 L332,55 L336,140 Z"/>
+        <path d="M360,140 L363,62 L366,140 Z"/>
+      </g>
+      <!-- Canopy circles -->
+      <g fill="rgba(46,125,50,0.18)">
+        <circle cx="20" cy="52" r="10"/><circle cx="50" cy="40" r="12"/>
+        <circle cx="82" cy="45" r="11"/><circle cx="113" cy="33" r="13"/>
+        <circle cx="150" cy="42" r="12"/><circle cx="182" cy="36" r="14"/>
+        <circle cx="216" cy="40" r="11"/><circle cx="250" cy="28" r="13"/>
+        <circle cx="283" cy="42" r="12"/><circle cx="315" cy="34" r="14"/>
+        <circle cx="350" cy="45" r="11"/>
+      </g>
+    </svg>
+  </div>
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">尾声</span>
+      <h2 class="section-title">沙漠有记忆，友谊无国界</h2>
+      <p class="section-desc">从5000美元到50000棵树，一段跨越太平洋的善意，改变了沙漠的颜色。</p>
+    </div>
+
+    <p class="epilogue-quote reveal reveal-delay-1">
+      5000美元，<br>
+      27年时光，<br>
+      50,000多棵参天大树，<br>
+      一段跨越太平洋的友谊。
+    </p>
+
+    <p class="reveal reveal-delay-2" style="opacity:0.75;max-width:300px;margin:0 auto 1.5rem;font-size:0.9rem;line-height:1.8;">
+      2026年内，赛考斯计划重返中国，<br>
+      亲眼见证那片由善意浇灌而成的林海。<br><br>
+      我们相信，每一份善意都值得被看见。<br>
+      每一棵树，都在讲述一个关于希望的故事。
+    </p>
+
+    <div class="tree-plant-wrap reveal reveal-delay-3">
+      <div class="plant-area" id="plantArea" role="button" aria-label="点击种下一棵虚拟树">
+        <svg class="tree-svg" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background small trees (appear after planting) -->
+          <g class="bg-trees" opacity="0">
+            <!-- Left small tree -->
+            <g class="bg-tree bg-tree-1">
+              <rect x="28" y="185" width="3" height="18" fill="#6B4226"/>
+              <circle cx="29" cy="178" r="10" fill="#2E7D32" opacity="0.7"/>
+              <circle cx="25" cy="182" r="7" fill="#3A7D44" opacity="0.6"/>
+              <circle cx="33" cy="180" r="6" fill="#388E3C" opacity="0.5"/>
+            </g>
+            <!-- Far left seedling -->
+            <g class="bg-tree bg-tree-2">
+              <rect x="12" y="195" width="2" height="10" fill="#6B4226"/>
+              <ellipse cx="13" cy="192" rx="6" ry="8" fill="#4CAF50" opacity="0.5"/>
+            </g>
+            <!-- Right small tree -->
+            <g class="bg-tree bg-tree-3">
+              <rect x="160" y="183" width="3" height="20" fill="#6B4226"/>
+              <circle cx="161" cy="176" r="11" fill="#2E7D32" opacity="0.7"/>
+              <circle cx="156" cy="180" r="8" fill="#3A7D44" opacity="0.6"/>
+              <circle cx="166" cy="178" r="7" fill="#388E3C" opacity="0.5"/>
+            </g>
+            <!-- Far right seedling -->
+            <g class="bg-tree bg-tree-4">
+              <rect x="182" y="193" width="2" height="12" fill="#6B4226"/>
+              <ellipse cx="183" cy="190" rx="7" ry="9" fill="#4CAF50" opacity="0.5"/>
+            </g>
+            <!-- Mid-left bush -->
+            <g class="bg-tree bg-tree-5">
+              <ellipse cx="68" cy="200" rx="14" ry="8" fill="#3A7D44"/>
+              <circle cx="62" cy="196" r="8" fill="#388E3C"/>
+              <circle cx="74" cy="195" r="9" fill="#2E7D32"/>
+            </g>
+            <!-- Mid-right bush -->
+            <g class="bg-tree bg-tree-6">
+              <ellipse cx="138" cy="198" rx="12" ry="7" fill="#3A7D44"/>
+              <circle cx="132" cy="194" r="7" fill="#388E3C"/>
+              <circle cx="144" cy="193" r="8" fill="#2E7D32"/>
+            </g>
+          </g>
+
+          <!-- Ground for main tree -->
+          <ellipse class="tree-ground" cx="100" cy="205" rx="55" ry="14" fill="#5a3a1a" opacity="0.45"/>
+          <ellipse class="tree-ground-front" cx="100" cy="203" rx="48" ry="10" fill="#6B4226"/>
+
+          <!-- Roots -->
+          <g class="tree-roots" opacity="0">
+            <path d="M88,202 Q78,210 74,220" stroke="#5a3a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M112,202 Q122,210 126,220" stroke="#5a3a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M96,205 Q90,214 86,224" stroke="#5a3a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M104,205 Q110,214 114,224" stroke="#5a3a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- Trunk -->
+          <g class="tree-trunk">
+            <path class="trunk-main" d="M92,205 L88,125 L100,118 L112,125 L108,205 Z" fill="#8B6914"/>
+            <path class="trunk-shade" d="M96,205 L92,125 L100,118 L100,205 Z" fill="#7A5A10" opacity="0.5"/>
+          </g>
+
+          <!-- Branches -->
+          <g class="tree-branches" opacity="0">
+            <!-- Main left branch -->
+            <path d="M92,138 Q72,130 58,118" stroke="#8B6914" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <!-- Main right branch -->
+            <path d="M110,132 Q128,122 142,114" stroke="#8B6914" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <!-- Upper left -->
+            <path d="M94,128 Q78,120 68,106" stroke="#8B6914" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <!-- Upper right -->
+            <path d="M108,125 Q120,116 132,104" stroke="#8B6914" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <!-- Sub-branches -->
+            <path d="M72,130 Q64,126 56,122" stroke="#8B6914" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M128,122 Q136,116 144,110" stroke="#8B6914" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- Canopy — dramatic large tree crown -->
+          <g class="tree-canopy" opacity="0">
+            <!-- Layer 1: Back (darkest, widest spread) -->
+            <g class="canopy-layer canopy-back">
+              <circle cx="100" cy="95" r="35" fill="#1B5E20"/>
+              <circle cx="62" cy="110" r="30" fill="#1B5E20"/>
+              <circle cx="138" cy="108" r="28" fill="#1B5E20"/>
+              <circle cx="38" cy="125" r="24" fill="#1B5E20"/>
+              <circle cx="162" cy="122" r="22" fill="#1B5E20"/>
+              <circle cx="80" cy="70" r="26" fill="#1B5E20"/>
+              <circle cx="120" cy="68" r="25" fill="#1B5E20"/>
+              <circle cx="100" cy="55" r="22" fill="#1B5E20"/>
+            </g>
+            <!-- Layer 2: Mid-dark -->
+            <g class="canopy-layer canopy-mid-dark">
+              <circle cx="95" cy="88" r="32" fill="#2E7D32"/>
+              <circle cx="58" cy="104" r="27" fill="#2E7D32"/>
+              <circle cx="142" cy="102" r="26" fill="#2E7D32"/>
+              <circle cx="35" cy="120" r="21" fill="#2E7D32"/>
+              <circle cx="165" cy="118" r="19" fill="#2E7D32"/>
+              <circle cx="75" cy="64" r="23" fill="#2E7D32"/>
+              <circle cx="125" cy="62" r="22" fill="#2E7D32"/>
+              <circle cx="100" cy="48" r="20" fill="#2E7D32"/>
+            </g>
+            <!-- Layer 3: Mid-green -->
+            <g class="canopy-layer canopy-mid">
+              <circle cx="90" cy="82" r="28" fill="#3A7D44"/>
+              <circle cx="55" cy="98" r="24" fill="#3A7D44"/>
+              <circle cx="145" cy="96" r="22" fill="#3A7D44"/>
+              <circle cx="32" cy="115" r="18" fill="#388E3C"/>
+              <circle cx="168" cy="113" r="16" fill="#388E3C"/>
+              <circle cx="72" cy="58" r="20" fill="#3A7D44"/>
+              <circle cx="128" cy="56" r="19" fill="#3A7D44"/>
+              <circle cx="100" cy="42" r="17" fill="#3A7D44"/>
+              <circle cx="45" cy="108" r="16" fill="#388E3C"/>
+              <circle cx="155" cy="106" r="15" fill="#388E3C"/>
+            </g>
+            <!-- Layer 4: Mid-light -->
+            <g class="canopy-layer canopy-mid-light">
+              <circle cx="85" cy="76" r="24" fill="#43A047"/>
+              <circle cx="115" cy="74" r="23" fill="#43A047"/>
+              <circle cx="52" cy="92" r="20" fill="#4CAF50"/>
+              <circle cx="148" cy="90" r="19" fill="#4CAF50"/>
+              <circle cx="100" cy="56" r="22" fill="#43A047"/>
+              <circle cx="70" cy="50" r="16" fill="#4CAF50"/>
+              <circle cx="130" cy="48" r="15" fill="#4CAF50"/>
+              <circle cx="40" cy="105" r="14" fill="#4CAF50"/>
+              <circle cx="160" cy="103" r="13" fill="#4CAF50"/>
+            </g>
+            <!-- Layer 5: Front (brightest highlights) -->
+            <g class="canopy-layer canopy-front">
+              <circle cx="82" cy="70" r="18" fill="#66BB6A"/>
+              <circle cx="118" cy="68" r="17" fill="#66BB6A"/>
+              <circle cx="100" cy="50" r="19" fill="#66BB6A"/>
+              <circle cx="55" cy="86" r="14" fill="#81C784"/>
+              <circle cx="145" cy="84" r="13" fill="#81C784"/>
+              <circle cx="72" cy="44" r="12" fill="#81C784"/>
+              <circle cx="128" cy="42" r="11" fill="#81C784"/>
+              <circle cx="100" cy="36" r="13" fill="#A5D6A7" opacity="0.7"/>
+              <circle cx="45" cy="100" r="10" fill="#81C784"/>
+              <circle cx="155" cy="98" r="9" fill="#81C784"/>
+            </g>
+          </g>
+
+          <!-- Water drops (CSS animated) -->
+          <g class="water-drops" id="waterDrops">
+            <ellipse class="water-drop wd1" cx="95" cy="10" rx="2.5" ry="4" fill="#64B5F6" opacity="0"/>
+            <ellipse class="water-drop wd2" cx="105" cy="15" rx="2" ry="3.5" fill="#64B5F6" opacity="0"/>
+            <ellipse class="water-drop wd3" cx="90" cy="8" rx="2" ry="3.5" fill="#90CAF9" opacity="0"/>
+            <ellipse class="water-drop wd4" cx="110" cy="12" rx="2.5" ry="4" fill="#90CAF9" opacity="0"/>
+            <ellipse class="water-drop wd5" cx="100" cy="5" rx="3" ry="4.5" fill="#42A5F5" opacity="0"/>
+          </g>
+
+          <!-- Water splash effect on ground -->
+          <g class="water-splash" id="waterSplash" opacity="0">
+            <circle cx="100" cy="200" r="3" fill="none" stroke="#64B5F6" stroke-width="1.5"/>
+            <circle cx="100" cy="200" r="6" fill="none" stroke="#90CAF9" stroke-width="1" opacity="0.6"/>
+            <circle cx="100" cy="200" r="9" fill="none" stroke="#BBDEFB" stroke-width="0.8" opacity="0.4"/>
+          </g>
+
+          <!-- Sparkle particles -->
+          <g class="tree-sparkles" opacity="0">
+            <circle cx="30" cy="80" r="3" fill="#FFD54F" class="sparkle"/>
+            <circle cx="170" cy="75" r="2.5" fill="#FFD54F" class="sparkle"/>
+            <circle cx="100" cy="30" r="3.5" fill="#FFF176" class="sparkle"/>
+            <circle cx="55" cy="50" r="2.5" fill="#FFD54F" class="sparkle"/>
+            <circle cx="145" cy="48" r="3" fill="#FFD54F" class="sparkle"/>
+            <circle cx="40" cy="110" r="2" fill="#FFF176" class="sparkle"/>
+            <circle cx="160" cy="105" r="2" fill="#FFD54F" class="sparkle"/>
+            <circle cx="75" cy="35" r="2.5" fill="#FFEB3B" class="sparkle"/>
+            <circle cx="125" cy="32" r="2" fill="#FFEB3B" class="sparkle"/>
+            <circle cx="20" cy="100" r="1.5" fill="#FFF176" class="sparkle"/>
+            <circle cx="180" cy="95" r="1.5" fill="#FFF176" class="sparkle"/>
+          </g>
+
+          <!-- Sapling branches (visible before planting, fades after) -->
+          <g class="tree-sapling-branches" id="treeSaplingBranches">
+            <!-- Main thin twig - left -->
+            <path d="M100,195 Q85,188 72,180" stroke="#7A5A10" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- Main thin twig - right -->
+            <path d="M100,192 Q115,184 128,176" stroke="#7A5A10" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- Upper twig - left -->
+            <path d="M100,188 Q90,180 80,172" stroke="#8B6914" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Upper twig - right -->
+            <path d="M100,185 Q108,178 118,170" stroke="#8B6914" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Tiny leaves -->
+            <circle cx="72" cy="179" r="3" fill="#4CAF50" opacity="0.9"/>
+            <circle cx="128" cy="175" r="3" fill="#4CAF50" opacity="0.9"/>
+            <circle cx="80" cy="171" r="2.5" fill="#66BB6A" opacity="0.85"/>
+            <circle cx="118" cy="169" r="2.5" fill="#66BB6A" opacity="0.85"/>
+            <!-- Top leaf -->
+            <circle cx="100" cy="178" r="3.5" fill="#66BB6A" opacity="0.9"/>
+          </g>
+          <!-- Seed / sprout -->
+          <g class="tree-seed" id="treeSeed">
+            <ellipse cx="100" cy="200" rx="5" ry="6" fill="#C4A46C"/>
+            <path d="M100,194 L100,185" stroke="#7CB342" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+          </g>
+        </svg>
+        <div class="plant-tap-hint" id="plantTapHint">轻触种树</div>
+      </div>
+      <div class="plant-counter" id="plantCounter">已有 <strong id="plantCount">0</strong> 人种下希望之树</div>
+    </div>
+
+    <button class="share-btn reveal reveal-delay-3" id="shareBtn">
+      <span>📤</span> 分享给朋友
+    </button>
+
+    <div class="credits reveal reveal-delay-3">
+      <p>内容来源：新华社 / 人民日报 / 央视新闻 / 奔腾融媒</p>
+      <p>出品：内蒙古广播电视台融媒体传播中心 </p>
+      <p> 2026年5月</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OVERLAYS (body-level, outside sections for correct fixed positioning)
+     ============================================================ -->
+<!-- Media Detail Modal -->
+<div class="media-modal-overlay" id="mediaModalOverlay">
+  <div class="media-modal-content" id="mediaModalContent" role="dialog" aria-label="媒体报道详情">
+    <button class="media-modal-close" id="mediaModalClose" aria-label="关闭">&times;</button>
+    <div class="media-modal-image" id="mediaModalImage"></div>
+    <div class="media-modal-header">
+      <h3 class="media-modal-title" id="mediaModalTitle"></h3>
+      <p class="media-modal-quote-text" id="mediaModalQuote"></p>
+    </div>
+    <div class="media-modal-body" id="mediaModalBody"></div>
+    <div class="media-modal-source" id="mediaModalSource"></div>
+  </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="cert-overlay" id="certOverlay">
+  <div class="cert-modal" id="certModal" role="dialog" aria-label="种树荣誉证书">
+    <button class="cert-close" id="certClose" aria-label="关闭">&times;</button>
+
+    <div class="cert-header">
+      <div class="cert-ribbon">CERTIFICATE OF HOPE</div>
+    </div>
+
+    <div class="cert-body">
+      <div class="cert-tree-icon">
+        <svg viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="40" cy="78" rx="30" ry="8" fill="#5a3a1a" opacity="0.4"/>
+          <path d="M36,78 L35,45 L40,40 L45,45 L44,78 Z" fill="#8B6914"/>
+          <circle cx="30" cy="38" r="12" fill="#3A7D44"/>
+          <circle cx="50" cy="36" r="11" fill="#388E3C"/>
+          <circle cx="40" cy="26" r="13" fill="#2E7D32"/>
+          <circle cx="35" cy="34" r="8" fill="#4CAF50" opacity="0.5"/>
+          <circle cx="46" cy="30" r="6" fill="#66BB6A" opacity="0.4"/>
+        </svg>
+      </div>
+
+      <h2 class="cert-title">绿色希望证书</h2>
+      <p class="cert-subtitle">Certificate of Green Hope</p>
+
+      <div class="cert-divider">
+        <span class="cert-divider-line"></span>
+        <span class="cert-divider-icon">🌿</span>
+        <span class="cert-divider-line"></span>
+      </div>
+
+      <p class="cert-content">
+        感谢你为地球种下一棵希望之树。<br>
+        每一棵树，都是对未来的承诺。
+      </p>
+
+      <div class="cert-serial">
+        <span class="cert-serial-label">你是第</span>
+        <span class="cert-serial-number" id="certNumber">0</span>
+        <span class="cert-serial-label">位种树人</span>
+      </div>
+
+      <div class="cert-date" id="certDate">2026年5月25日</div>
+
+      <div class="cert-counter-info">
+        全球累计种下 <strong id="certTotalCount">0</strong> 棵希望之树
+      </div>
+
+      <!-- Seal stamp — absolutely positioned over bottom-right text -->
+      <img class="cert-seal" id="certSeal" src="assets/icons/seal.svg" alt="绿色公益印章" />
+    </div>
+
+    <div class="cert-actions">
+      <button class="cert-btn cert-btn-share" id="certShareBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+        分享证书
+      </button>
+      <button class="cert-btn cert-btn-save" id="certSaveBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        保存图片
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+(function() {
+  'use strict';
+
+  // ============================================================
+  // UTILITY: RAF Throttle
+  // ============================================================
+  function rafThrottle(fn) {
+    var ticking = false;
+    return function() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(function() {
+          fn();
+          ticking = false;
+        });
+      }
+    };
+  }
+
+  // ============================================================
+  // UTILITY: Easing
+  // ============================================================
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+
+  // ============================================================
+  // UTILITY: Clamp
+  // ============================================================
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+  // ============================================================
+  // SCROLL MANAGER
+  // ============================================================
+  function ScrollManager() {
+    var sections = [];
+    var sectionMap = {};
+    var listeners = {};
+
+    function init() {
+      var els = document.querySelectorAll('.story-section[data-section]');
+      els.forEach(function(el) {
+        var id = el.getAttribute('data-section');
+        sectionMap[id] = { el: el, top: 0, bottom: 0, height: 0 };
+        sections.push(sectionMap[id]);
+      });
+      updateBounds();
+      observe();
+    }
+
+    function updateBounds() {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      sections.forEach(function(s) {
+        var rect = s.el.getBoundingClientRect();
+        s.top = rect.top + scrollTop;
+        s.height = rect.height;
+        s.bottom = s.top + s.height;
+      });
+    }
+
+    function observe() {
+      // Scroll handler for within-section progress
+      window.addEventListener('scroll', rafThrottle(function() {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        var viewH = window.innerHeight;
+
+        sections.forEach(function(s) {
+          var progress = (scrollTop - s.top + viewH) / (s.height + viewH);
+          progress = clamp(progress, 0, 1);
+          emit('section:progress', { id: s.el.getAttribute('data-section'), el: s.el, progress: progress });
+        });
+
+        // Global scroll progress for ticker
+        var docH = document.documentElement.scrollHeight - viewH;
+        var globalProgress = docH > 0 ? clamp(scrollTop / docH, 0, 1) : 0;
+        emit('global:progress', { progress: globalProgress });
+      }), { passive: true });
+
+      // Resize handler
+      window.addEventListener('resize', function() {
+        updateBounds();
+      });
+    }
+
+    function on(event, fn) {
+      if (!listeners[event]) listeners[event] = [];
+      listeners[event].push(fn);
+    }
+
+    function emit(event, data) {
+      if (listeners[event]) {
+        listeners[event].forEach(function(fn) { fn(data); });
+      }
+    }
+
+    return { init: init, on: on, updateBounds: updateBounds };
+  }
+
+  // ============================================================
+  // COUNT UP
+  // ============================================================
+  function countUp(el, target, options) {
+    options = options || {};
+    var duration = options.duration || 2000;
+    var prefix = options.prefix || '';
+    var suffix = options.suffix || '';
+    var formatter = options.formatter || function(v) { return Math.round(v).toLocaleString(); };
+    var start = options.start || 0;
+    var startTime = null;
+
+    function animate(ts) {
+      if (!startTime) startTime = ts;
+      var elapsed = ts - startTime;
+      var progress = clamp(elapsed / duration, 0, 1);
+      var eased = easeOutQuart(progress);
+      var current = start + (target - start) * eased;
+      el.textContent = prefix + formatter(current) + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        el.textContent = prefix + formatter(target) + suffix;
+      }
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  // ============================================================
+  // TICKER CONTROLLER
+  // ============================================================
+  function TickerController(scrollManager) {
+    var progressEl = document.getElementById('tickerProgress');
+    var dotEl = document.getElementById('tickerDot');
+    var grassBorder = document.querySelector('.grass-border');
+
+    function init() {
+      scrollManager.on('global:progress', function(data) {
+        var p = data.progress;
+        progressEl.style.width = (p * 100) + '%';
+        dotEl.style.left = (p * 100) + '%';
+        var tickerEl = document.getElementById('ticker');
+
+        // Hide ticker at very start and very end
+        if (p < 0.02 || p > 0.98) {
+          tickerEl.style.opacity = '0';
+        } else {
+          tickerEl.style.opacity = '1';
+        }
+
+        // Grass border: fade in during green sections (past 55% progress)
+        if (grassBorder) {
+          if (p > 0.55) {
+            grassBorder.classList.add('visible');
+          } else {
+            grassBorder.classList.remove('visible');
+          }
+        }
+      });
+    }
+
+    return { init: init };
+  }
+
+  // ============================================================
+  // REVEAL ON SCROLL
+  // ============================================================
+  function initRevealAnimations() {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      observer.observe(el);
+    });
+  }
+
+  // ============================================================
+  // SAND GUST LINES (Section 0 — wind sweep across dunes)
+  // ============================================================
+  function initSandGust() {
+    var container = document.getElementById('sandGust');
+    if (!container) return;
+
+    // Thin fast streaks — concentrated near dune area (lower 55%)
+    var streakCount = 14;
+    for (var i = 0; i < streakCount; i++) {
+      var streak = document.createElement('div');
+      streak.className = 'gust-streak';
+      var sTop = 40 + Math.random() * 58;
+      var sWidth = 60 + Math.random() * 160;
+      var sDuration = 2.5 + Math.random() * 3.5;
+      var sDelay = Math.random() * 6;
+
+      streak.style.cssText =
+        'top:' + sTop + '%;' +
+        'width:' + sWidth + 'px;' +
+        'animation-duration:' + sDuration + 's;' +
+        'animation-delay:' + sDelay + 's;';
+      container.appendChild(streak);
+    }
+
+    // Wider dust puffs — slower, near the dune crests
+    var dustCount = 5;
+    for (var j = 0; j < dustCount; j++) {
+      var dust = document.createElement('div');
+      dust.className = 'gust-dust';
+      var dTop = 55 + Math.random() * 40;
+      var dWidth = 40 + Math.random() * 80;
+      var dDuration = 5 + Math.random() * 5;
+      var dDelay = Math.random() * 8;
+
+      dust.style.cssText =
+        'top:' + dTop + '%;' +
+        'width:' + dWidth + 'px;' +
+        'animation-duration:' + dDuration + 's;' +
+        'animation-delay:' + dDelay + 's;';
+      container.appendChild(dust);
+    }
+  }
+
+  // ============================================================
+  // CRT STATIC EFFECT (Section 1)
+  // ============================================================
+  function initCRTEffect(scrollManager) {
+    var staticEl = document.getElementById('crtStatic');
+    if (!staticEl) return;
+
+    scrollManager.on('section:progress', function(data) {
+      if (data.id === 'origin' && data.progress > 0.3) {
+        if (staticEl.classList.contains('active')) {
+          staticEl.classList.add('fade-out');
+          staticEl.classList.remove('active');
+        }
+      }
+    });
+  }
+
+  // ============================================================
+  // BEFORE/AFTER SLIDER (Section 2)
+  // ============================================================
+  function initBeforeAfterSlider() {
+    var container = document.getElementById('beforeAfter');
+    if (!container) return;
+    var beforeEl = document.getElementById('baBefore');
+    var dividerEl = document.getElementById('baDivider');
+    var handleEl = document.getElementById('baHandle');
+    var pusherTop = document.getElementById('baPusherTop');
+    var pusherBottom = document.getElementById('baPusherBottom');
+    var isDragging = false;
+
+    function updatePosition(clientX) {
+      var rect = container.getBoundingClientRect();
+      var x = clientX - rect.left;
+      var pct = clamp(x / rect.width, 0.05, 0.95);
+      var pctStr = (pct * 100) + '%';
+      beforeEl.style.clipPath = 'inset(0 ' + ((1 - pct) * 100) + '% 0 0)';
+      dividerEl.style.left = pctStr;
+      handleEl.style.left = pctStr;
+      if (pusherTop) pusherTop.style.left = pctStr;
+      if (pusherBottom) pusherBottom.style.left = pctStr;
+    }
+
+    function onStart(e) {
+      e.preventDefault();
+      isDragging = true;
+      handleEl.style.cursor = 'grabbing';
+    }
+
+    function onMove(e) {
+      if (!isDragging) return;
+      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      updatePosition(clientX);
+    }
+
+    function onEnd() {
+      isDragging = false;
+      handleEl.style.cursor = 'grab';
+    }
+
+    handleEl.addEventListener('touchstart', onStart, { passive: false });
+    handleEl.addEventListener('mousedown', onStart);
+    window.addEventListener('touchmove', onMove, { passive: false });
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('touchend', onEnd);
+    window.addEventListener('mouseup', onEnd);
+
+    // Click on container to jump
+    container.addEventListener('click', function(e) {
+      if (e.target === handleEl || handleEl.contains(e.target)) return;
+      updatePosition(e.clientX || (e.touches && e.touches[0].clientX));
+    });
+  }
+
+  // ============================================================
+  // RING CHART (Section 2)
+  // ============================================================
+  function initRingChart(scrollManager) {
+    var ringFill = document.getElementById('ringFill');
+    var ringPercent = document.getElementById('ringPercent');
+    if (!ringFill) return;
+
+    var circumference = 2 * Math.PI * 54;
+    var animated = false;
+
+    scrollManager.on('section:progress', function(data) {
+      if (data.id === 'meeting' && data.progress > 0.3 && !animated) {
+        animated = true;
+        var targetOffset = circumference * 0.15;
+        var startTime = null;
+        var duration = 1500;
+        function anim(ts) {
+          if (!startTime) startTime = ts;
+          var elapsed = ts - startTime;
+          var progress = clamp(elapsed / duration, 0, 1);
+          var eased = easeOutQuart(progress);
+          var currentOffset = circumference - (circumference - targetOffset) * eased;
+          ringFill.setAttribute('stroke-dashoffset', currentOffset);
+          ringPercent.textContent = Math.round(eased * 85) + '%';
+          if (progress < 1) {
+            requestAnimationFrame(anim);
+          } else {
+            ringFill.setAttribute('stroke-dashoffset', targetOffset);
+            ringPercent.textContent = '85%';
+          }
+        }
+        requestAnimationFrame(anim);
+      }
+    });
+  }
+
+  // ============================================================
+  // TIMELINE SCRUBBER & TREE COUNTER (Section 3)
+  // ============================================================
+  function initTimelineSection(scrollManager) {
+    var milestones = document.querySelectorAll('#verticalTimeline .timeline-milestone');
+    var treeCounter = document.getElementById('treeCounter');
+    var treeForest = document.getElementById('treeForest');
+    if (!milestones.length) return;
+
+    // Build tree forest
+    if (treeForest) {
+      var totalTrees = 50;
+      for (var i = 0; i < totalTrees; i++) {
+        var tree = document.createElement('span');
+        tree.className = 'tree-icon';
+        tree.textContent = '🌳';
+        treeForest.appendChild(tree);
+      }
+    }
+
+    var treeIcons = document.querySelectorAll('.tree-icon');
+    var treesShown = 0;
+    var counterAnimated = false;
+
+    // Milestones activate when they reach the screen center (IntersectionObserver)
+    if ('IntersectionObserver' in window) {
+      var milestoneObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0, rootMargin: '-35% 0px -40% 0px' });
+      milestones.forEach(function(ms) { milestoneObserver.observe(ms); });
+    } else {
+      milestones.forEach(function(ms) { ms.classList.add('active'); });
+    }
+
+    scrollManager.on('section:progress', function(data) {
+      if (data.id !== 'silence') return;
+
+      var p = data.progress;
+
+      // Tree counter: 0 -> 50000
+      if (p > 0.05 && !counterAnimated && treeCounter) {
+        counterAnimated = true;
+        countUp(treeCounter, 50000, {
+          duration: 2500,
+          suffix: '+',
+          formatter: function(v) { return Math.round(v).toLocaleString(); }
+        });
+      }
+
+      // Tree forest: gradually reveal trees
+      if (treeIcons.length) {
+        var targetShown = Math.floor(p * treeIcons.length * 1.2);
+        targetShown = clamp(targetShown, 0, treeIcons.length);
+        if (targetShown > treesShown) {
+          for (var j = treesShown; j < targetShown; j++) {
+            if (treeIcons[j]) {
+              treeIcons[j].classList.add('visible');
+              treeIcons[j].style.transitionDelay = (j - treesShown) * 0.02 + 's';
+            }
+          }
+          treesShown = targetShown;
+        }
+      }
+    });
+  }
+
+  // ============================================================
+  // MESSAGE CASCADE & SEARCH PROGRESS (Section 4)
+  // ============================================================
+  function initSearchSection(scrollManager) {
+    var bubbles = document.querySelectorAll('#messageCascade .msg-bubble');
+    var progressFill = document.getElementById('searchProgressFill');
+    var progressMs = document.querySelectorAll('.progress-ms');
+    var cascadeDone = false;
+
+    // Milestones activate when they reach the screen center (IntersectionObserver)
+    if ('IntersectionObserver' in window) {
+      var msObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reached');
+          }
+        });
+      }, { threshold: 0, rootMargin: '-35% 0px -40% 0px' });
+      progressMs.forEach(function(ms) { msObserver.observe(ms); });
+    }
+
+    scrollManager.on('section:progress', function(data) {
+      if (data.id !== 'search') return;
+
+      // Cascade bubbles
+      if (!cascadeDone && data.progress > 0.1) {
+        cascadeDone = true;
+        bubbles.forEach(function(bubble, i) {
+          setTimeout(function() {
+            bubble.classList.add('visible');
+          }, parseInt(bubble.getAttribute('data-delay')) || i * 150);
+        });
+      }
+
+      // Progress bar fill follows section scroll
+      var barProgress = clamp((data.progress - 0.1) / 0.75, 0, 1);
+      if (barProgress > 0 && progressFill) {
+        progressFill.style.width = (barProgress * 100) + '%';
+      }
+    });
+  }
+
+  // ============================================================
+  // TYPEWRITER EFFECT (Section 5)
+  // ============================================================
+  function initTypewriterEffect(scrollManager) {
+    var quoteEl = document.getElementById('typewriterQuote');
+    var subEl = document.getElementById('typewriterSub');
+    if (!quoteEl) return;
+
+    var text = 'you are 布拉豆(brother)！';
+    var animated = false;
+
+    scrollManager.on('section:progress', function(data) {
+      if (data.id === 'reunion' && data.progress > 0.25 && !animated) {
+        animated = true;
+        var i = 0;
+        var interval = setInterval(function() {
+          quoteEl.textContent = text.substring(0, i + 1);
+          i++;
+          if (i >= text.length) {
+            clearInterval(interval);
+            quoteEl.classList.add('done');
+            if (subEl) subEl.classList.add('visible');
+          }
+        }, 200);
+      }
+    });
+  }
+
+  // ============================================================
+  // WORLD MAP CONNECTIONS (Section 6) — glow + dash-flow pulse
+  // ============================================================
+  function initWorldMap(scrollManager) {
+    var connections = document.querySelectorAll('.map-connection');
+    var glows = document.querySelectorAll('.map-continent-glow');
+    var arrows = document.querySelectorAll('.map-arrow');
+    var china = document.getElementById('chinaHighlight');
+    var usaHalo = document.getElementById('usaHalo');
+    var mongoliaHalo = document.getElementById('mongoliaHalo');
+    var henanHalo = document.getElementById('henanHalo');
+    var usaShape = document.getElementById('usaShape');
+    if (!connections.length) return;
+    var animated = false;
+
+    scrollManager.on('section:progress', function(data) {
+      if (data.id === 'impact' && data.progress > 0.2 && !animated) {
+        animated = true;
+
+        // Stage 1: continent glows fade in
+        glows.forEach(function(glow, i) {
+          setTimeout(function() {
+            glow.classList.add('visible');
+          }, i * 180);
+        });
+
+        // Stage 2a: USA region highlight (golden)
+        setTimeout(function() {
+          if (usaHalo) usaHalo.classList.add('visible');
+          if (usaShape) usaShape.classList.add('highlight');
+        }, 400);
+
+        // Stage 2b: China + sub-regions (Inner Mongolia, Henan)
+        setTimeout(function() {
+          if (china) china.classList.add('highlight');
+          if (mongoliaHalo) mongoliaHalo.classList.add('visible');
+          if (henanHalo) henanHalo.classList.add('visible');
+        }, 700);
+
+        // Stage 3: connection lines with dash-flow
+        connections.forEach(function(conn, i) {
+          setTimeout(function() {
+            conn.classList.add('visible');
+            if (arrows[i]) {
+              setTimeout(function() {
+                arrows[i].classList.add('visible');
+              }, 400);
+            }
+          }, 1000 + i * 350);
+        });
+      }
+    });
+  }
+
+  // ============================================================
+  // TREE PLANTING (Section 7) — SVG growth + certificate
+  // ============================================================
+  function initTreePlanting() {
+    var plantArea = document.getElementById('plantArea');
+    var counterEl = document.getElementById('plantCount');
+    var counterWrap = document.getElementById('plantCounter');
+    var tapHint = document.getElementById('plantTapHint');
+    var overlay = document.getElementById('certOverlay');
+    var certNumber = document.getElementById('certNumber');
+    var certTotal = document.getElementById('certTotalCount');
+    var certDate = document.getElementById('certDate');
+    var certSeal = document.getElementById('certSeal');
+    var closeBtn = document.getElementById('certClose');
+    var shareBtn = document.getElementById('certShareBtn');
+    var saveBtn = document.getElementById('certSaveBtn');
+    if (!plantArea) return;
+
+    var count = parseInt(localStorage.getItem('treePlantCount') || '0', 10);
+    if (counterEl) counterEl.textContent = count.toLocaleString();
+
+    // Set current date in certificate
+    if (certDate) {
+      var now = new Date();
+      certDate.textContent = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
+    }
+
+    function showCertificate(treeNumber) {
+      if (certNumber) certNumber.textContent = treeNumber.toLocaleString();
+      if (certTotal) certTotal.textContent = count.toLocaleString();
+      if (overlay) {
+        overlay.classList.add('visible');
+        document.body.style.overflow = 'hidden';
+      }
+      // Re-trigger stamp animation: remove class, force reflow, re-add
+      if (certSeal) {
+        certSeal.classList.remove('stamping');
+        void certSeal.offsetWidth; /* force reflow */
+        certSeal.classList.add('stamping');
+      }
+    }
+
+    function hideCertificate() {
+      if (overlay) {
+        overlay.classList.remove('visible');
+        document.body.style.overflow = '';
+      }
+      if (certSeal) {
+        certSeal.classList.remove('stamping');
+      }
+    }
+
+    // Close certificate
+    if (closeBtn) {
+      closeBtn.addEventListener('click', hideCertificate);
+    }
+    if (overlay) {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) hideCertificate();
+      });
+    }
+
+    // Share certificate
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function() {
+        var shareText = '我在"寻找赛考斯"种下了第' + count.toLocaleString() + '棵希望之树。\n5000美元→5万棵树，跨越27年的绿色友谊。\n一起来种树吧！';
+        if (navigator.share) {
+          navigator.share({
+            title: '绿色希望证书 — 寻找赛考斯',
+            text: shareText,
+            url: window.location.href
+          }).catch(function() {});
+        } else {
+          // Fallback: copy to clipboard
+          var textarea = document.createElement('textarea');
+          textarea.value = shareText;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try { document.execCommand('copy'); } catch(e) {}
+          document.body.removeChild(textarea);
+          alert('已复制分享文案，请粘贴发送给朋友');
+        }
+      });
+    }
+
+    // Save certificate as image
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function() {
+        alert('请截屏保存此证书，或使用浏览器截图功能。');
+      });
+    }
+
+    // Plant tree on click — watering → growth → certificate
+    plantArea.addEventListener('click', function() {
+      if (plantArea.classList.contains('planted') || plantArea.classList.contains('watering')) return;
+
+      // Update counter immediately
+      count++;
+      try {
+        localStorage.setItem('treePlantCount', count.toString());
+      } catch(e) {}
+      if (counterEl) counterEl.textContent = count.toLocaleString();
+
+      // Flash counter
+      if (counterWrap) {
+        counterWrap.classList.add('just-planted');
+        setTimeout(function() {
+          counterWrap.classList.remove('just-planted');
+        }, 2000);
+      }
+
+      // Phase 1: Watering
+      if (tapHint) tapHint.classList.add('hidden');
+      plantArea.classList.add('watering');
+
+      // Phase 2: After watering (1.5s), start growth
+      setTimeout(function() {
+        plantArea.classList.remove('watering');
+        plantArea.classList.add('planted');
+      }, 1500);
+
+      // Phase 3: After all growth animations complete (~7s), show certificate
+      setTimeout(function() {
+        showCertificate(count);
+      }, 7000);
+    });
+  }
+
+  // ============================================================
+  // SHARE BUTTON
+  // ============================================================
+  function initShareButton() {
+    var btn = document.getElementById('shareBtn');
+    if (!btn) return;
+
+    btn.addEventListener('click', function() {
+      // Fallback: try Web Share API
+      if (navigator.share) {
+        navigator.share({
+          title: '寻找赛考斯',
+          text: '从5000美元到5万棵树——跨越27年的绿色友谊',
+          url: window.location.href
+        }).catch(function() {});
+      } else {
+        // Fallback: copy link hint
+        var hint = document.createElement('div');
+        hint.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.8);color:#fff;padding:1rem 2rem;border-radius:8px;z-index:9999;font-size:0.9rem;pointer-events:none;';
+        hint.textContent = '请点击右上角 ··· 分享给朋友';
+        document.body.appendChild(hint);
+        setTimeout(function() { hint.remove(); }, 2000);
+      }
+    });
+  }
+
+  // ============================================================
+  // MEDIA CARD MODAL (Section 6)
+  // ============================================================
+  function initMediaModal() {
+    var overlay = document.getElementById('mediaModalOverlay');
+    var modalTitle = document.getElementById('mediaModalTitle');
+    var modalQuote = document.getElementById('mediaModalQuote');
+    var modalBody = document.getElementById('mediaModalBody');
+    var modalSource = document.getElementById('mediaModalSource');
+    var modalImage = document.getElementById('mediaModalImage');
+    var closeBtn = document.getElementById('mediaModalClose');
+    if (!overlay) return;
+
+    function showModal(card) {
+      var title = card.getAttribute('data-title') || '';
+      var quote = card.getAttribute('data-quote') || '';
+      var detail = card.getAttribute('data-detail') || '';
+      var source = card.getAttribute('data-source') || '';
+      var image = card.getAttribute('data-image') || '📰';
+
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalQuote) modalQuote.textContent = '“' + quote + '”';
+      if (modalBody) modalBody.textContent = detail;
+      if (modalSource) modalSource.textContent = '来源：' + source;
+      if (modalImage) modalImage.textContent = image;
+
+      overlay.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+      if (modalContent) modalContent.scrollTop = 0;
+    }
+
+    function hideModal() {
+      overlay.classList.remove('visible');
+      document.body.style.overflow = '';
+    }
+
+    var modalContent = document.getElementById('mediaModalContent');
+
+    // Close button
+    if (closeBtn) {
+      closeBtn.addEventListener('click', hideModal);
+    }
+
+    // Click overlay background to close
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) hideModal();
+    });
+
+    // Bind click to all media cards
+    var cards = document.querySelectorAll('.media-card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].addEventListener('click', function() {
+        showModal(this);
+      });
+    }
+  }
+
+  // ============================================================
+  // IMAGE LAZY LOADING
+  // ============================================================
+  function initImageLoader() {
+    if (!('IntersectionObserver' in window)) return;
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var img = entry.target;
+          if (img.dataset.src) {
+            img.src = img.dataset.src;
+            img.removeAttribute('data-src');
+          }
+          observer.unobserve(img);
+        }
+      });
+    }, { rootMargin: '200px' });
+
+    document.querySelectorAll('img[data-src]').forEach(function(img) {
+      observer.observe(img);
+    });
+  }
+
+  // ============================================================
+  // FLOATING PARTICLES — only show past splash section
+  // ============================================================
+  function initFloatingParticles() {
+    var particles = document.querySelector('.floating-particles');
+    var splash = document.getElementById('splash');
+    if (!particles || !splash) return;
+
+    var observer = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting) {
+        particles.classList.remove('active');
+      } else {
+        particles.classList.add('active');
+      }
+    }, { threshold: 0 });
+
+    observer.observe(splash);
+  }
+
+  // ============================================================
+  // MAIN INITIALIZATION
+  // ============================================================
+  function init() {
+    var sm = new ScrollManager();
+    sm.init();
+
+    var ticker = new TickerController(sm);
+    ticker.init();
+
+    initRevealAnimations();
+    initSandGust();
+    initCRTEffect(sm);
+    initBeforeAfterSlider();
+    initRingChart(sm);
+    initTimelineSection(sm);
+    initSearchSection(sm);
+    initTypewriterEffect(sm);
+    initWorldMap(sm);
+    initTreePlanting();
+    initShareButton();
+    initImageLoader();
+    initMediaModal();
+    initFloatingParticles();
+
+    window.addEventListener('load', function() {
+      sm.updateBounds();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script async src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js">
+</script>
+
+<!-- ============================================================
+     DECORATIVE ELEMENTS
+     ============================================================ -->
+<!-- Grass border at viewport bottom -->
+<div class="grass-border" aria-hidden="true">
+  <svg viewBox="0 0 375 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="var(--green)" opacity="0.25">
+      <path d="M0,50 L15,28 L18,50 Z"/>
+      <path d="M12,50 L22,18 L26,50 Z"/>
+      <path d="M22,50 L32,22 L34,50 Z"/>
+      <path d="M34,50 L40,26 L44,50 Z"/>
+      <path d="M42,50 L48,16 L52,50 Z"/>
+      <path d="M52,50 L60,24 L64,50 Z"/>
+      <path d="M64,50 L70,20 L74,50 Z"/>
+      <path d="M72,50 L80,28 L82,50 Z"/>
+      <path d="M82,50 L88,14 L92,50 Z"/>
+      <path d="M90,50 L98,26 L100,50 Z"/>
+      <path d="M100,50 L108,22 L110,50 Z"/>
+      <path d="M110,50 L118,18 L120,50 Z"/>
+      <path d="M120,50 L126,30 L130,50 Z"/>
+      <path d="M128,50 L136,20 L138,50 Z"/>
+      <path d="M138,50 L146,24 L148,50 Z"/>
+      <path d="M148,50 L156,16 L158,50 Z"/>
+      <path d="M158,50 L164,28 L168,50 Z"/>
+      <path d="M166,50 L174,18 L176,50 Z"/>
+      <path d="M176,50 L184,26 L186,50 Z"/>
+      <path d="M186,50 L192,22 L196,50 Z"/>
+      <path d="M194,50 L202,28 L206,50 Z"/>
+      <path d="M204,50 L212,20 L214,50 Z"/>
+      <path d="M214,50 L222,24 L224,50 Z"/>
+      <path d="M224,50 L232,16 L234,50 Z"/>
+      <path d="M234,50 L240,28 L244,50 Z"/>
+      <path d="M242,50 L250,22 L252,50 Z"/>
+      <path d="M252,50 L260,18 L262,50 Z"/>
+      <path d="M262,50 L270,26 L272,50 Z"/>
+      <path d="M272,50 L280,20 L282,50 Z"/>
+      <path d="M282,50 L290,24 L292,50 Z"/>
+      <path d="M292,50 L300,16 L302,50 Z"/>
+      <path d="M302,50 L310,28 L312,50 Z"/>
+      <path d="M312,50 L320,22 L322,50 Z"/>
+      <path d="M322,50 L330,18 L332,50 Z"/>
+      <path d="M332,50 L340,26 L342,50 Z"/>
+      <path d="M342,50 L350,20 L352,50 Z"/>
+      <path d="M352,50 L362,14 L366,50 Z"/>
+      <path d="M362,50 L370,28 L375,50 Z"/>
+    </g>
+    <g fill="var(--green)" opacity="0.15">
+      <path d="M6,50 L18,34 L24,50 Z"/>
+      <path d="M28,50 L36,32 L40,50 Z"/>
+      <path d="M46,50 L54,30 L58,50 Z"/>
+      <path d="M58,50 L66,34 L72,50 Z"/>
+      <path d="M78,50 L84,30 L90,50 Z"/>
+      <path d="M94,50 L102,34 L106,50 Z"/>
+      <path d="M114,50 L122,26 L126,50 Z"/>
+      <path d="M132,50 L140,32 L144,50 Z"/>
+      <path d="M154,50 L160,30 L166,50 Z"/>
+      <path d="M170,50 L178,32 L182,50 Z"/>
+      <path d="M188,50 L196,34 L200,50 Z"/>
+      <path d="M208,50 L216,28 L220,50 Z"/>
+      <path d="M226,50 L234,32 L238,50 Z"/>
+      <path d="M248,50 L256,30 L260,50 Z"/>
+      <path d="M266,50 L274,34 L278,50 Z"/>
+      <path d="M284,50 L294,28 L298,50 Z"/>
+      <path d="M306,50 L314,32 L318,50 Z"/>
+      <path d="M326,50 L336,30 L340,50 Z"/>
+      <path d="M346,50 L356,32 L360,50 Z"/>
+      <path d="M8,50 L16,38 L20,50 Z"/>
+    </g>
+    <!-- Small flowers -->
+    <g opacity="0.3">
+      <circle cx="48" cy="18" r="2.5" fill="#FFD54F"/>
+      <circle cx="88" cy="16" r="2" fill="#FFF9C4"/>
+      <circle cx="156" cy="18" r="2.5" fill="#FFD54F"/>
+      <circle cx="232" cy="18" r="2" fill="#FFF9C4"/>
+      <circle cx="300" cy="18" r="2.5" fill="#FFD54F"/>
+      <circle cx="350" cy="22" r="2" fill="#FFF9C4"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Floating pollen/seed particles -->
+<div class="floating-particles" aria-hidden="true">
+  <span class="particle p1"></span>
+  <span class="particle p2"></span>
+  <span class="particle p3"></span>
+  <span class="particle p4"></span>
+  <span class="particle p5"></span>
+  <span class="particle p6"></span>
+  <span class="particle p7"></span>
+  <span class="particle p8"></span>
+</div>
+
+</body>
+</html>
